@@ -1,53 +1,202 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paying Fair: are you paying more than people like you?</title>
-<meta name="description" content="Free, no-login checkers that compare what you pay for energy, broadband and more with homes and people like you. Coming soon.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paying Fair: are you paying more than homes like yours?</title>
+<meta name="description" content="Free energy bill checker. Compare your bill with 3.4 million real homes like yours at January 2027 prices. No sign-up, nothing leaves your device.">
 <link rel="canonical" href="https://payingfair.co.uk/">
-<meta property="og:title" content="Paying Fair">
-<meta property="og:description" content="Are you paying more than people like you? Free checkers, coming soon.">
-<meta property="og:url" content="https://payingfair.co.uk/">
-<meta property="og:type" content="website">
+
 <meta name="theme-color" content="#0f3d2e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d2e'/%3E%3Cpath d='M18 34l9 9 19-21' stroke='%23b8f2c9' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>
-  :root { --ink: #10231b; --muted: #4d6359; --brand: #0f3d2e; --mint: #b8f2c9; --bg: #f6faf7; }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink);
-         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
-  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 24px; }
-  .card { max-width: 560px; }
-  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; color: var(--brand); }
-  .logo svg { width: 36px; height: 36px; }
-  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 28px 0 16px; letter-spacing: -0.02em; }
-  h1 span { background: linear-gradient(transparent 62%, var(--mint) 62%); }
-  p { color: var(--muted); font-size: 1.1rem; margin: 0 0 14px; }
-  ul { padding: 0; margin: 24px 0; list-style: none; display: grid; gap: 10px; }
-  li { background: #fff; border: 1px solid #dde9e2; border-radius: 12px; padding: 12px 16px; font-weight: 600; }
-  li small { display: block; font-weight: 400; color: var(--muted); }
-  .soon-tag { display: inline-block; background: var(--brand); color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; font-weight: 700; }
-  footer { padding: 20px 24px; font-size: 0.85rem; color: var(--muted); text-align: center; }
-</style>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Paying Fair">
+<meta property="og:title" content="Paying Fair: are you paying more than homes like yours?"><meta property="og:description" content="Free energy bill checker. Compare your bill with 3.4 million real homes like yours at January 2027 prices. No sign-up, nothing leaves your device.">
+<meta property="og:url" content="https://payingfair.co.uk/"><meta property="og:image" content="https://payingfair.co.uk/static/img/og-site.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/img/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=young-serif:400|atkinson-hyperlegible:400,700|ibm-plex-mono:400,500,600&display=swap">
+<link rel="stylesheet" href="/static/css/site.css?v=20261230b">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.6/swiper-bundle.min.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+if(/(^|\.)payingfair\.co\.uk$/.test(location.hostname)){
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+if(localStorage.getItem('pf_consent')==='yes'){gtag('consent','update',{analytics_storage:'granted'});}
+var u=new URL(location.href);u.searchParams.delete('pc');
+gtag('js',new Date());gtag('config','G-7HBTGFYKS0',{page_location:u.href,allow_google_signals:false,allow_ad_personalization_signals:false});
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7HBTGFYKS0';document.head.appendChild(s);
+}
+</script>
+<script>document.documentElement.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced')</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Paying Fair", "url": "https://payingfair.co.uk/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do the numbers come from?", "acceptedAnswer": {"@type": "Answer", "text": "From the government's National Energy Efficiency Data-Framework (NEED): real 2024 meter readings from 3.4 million homes in England and Wales, linked to each home's type, age, size and energy rating. We price that usage at Ofgem's price cap rates for your region from 1 January to 31 March 2027."}}, {"@type": "Question", "name": "Do you need my address or email?", "acceptedAnswer": {"@type": "Answer", "text": "No. We only use the first half of your postcode to find your price region, and the whole check runs in your browser. Nothing you type is sent to us or anyone else."}}, {"@type": "Question", "name": "What does “homes like yours” mean?", "acceptedAnswer": {"@type": "Answer", "text": "Homes in your region with the same type, age, floor area and heating, plus energy rating and council tax band if you know them. Our model learned from millions of real homes what that kind of home typically uses, and how much that varies."}}, {"@type": "Question", "name": "Is this financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's an estimate to help you spot if something looks off, such as a bill that's much higher than similar homes. Your own meter readings always win."}}, {"@type": "Question", "name": "How do you make money?", "acceptedAnswer": {"@type": "Answer", "text": "If you choose to switch or buy something through a link marked Ad, the company may pay us a fee. It never changes your result, and we never link to loans, credit or insurance. More on how we make money."}}, {"@type": "Question", "name": "Does it work in Scotland or Northern Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "Scotland, yes. The government's Scottish tables show homes there use a little more energy than similar homes in the north of England (about 4% more electricity and 6% more gas, comparing like with like), and we adjust for that by home type, age and heating. Northern Ireland has a different energy market, so it isn't covered yet."}}]}</script>
 </head>
 <body>
-<main>
-  <div class="card">
-    <div class="logo" aria-label="Paying Fair">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f3d2e"/><path d="M18 34l9 9 19-21" stroke="#b8f2c9" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Paying Fair
-    </div>
-    <h1>Are you <span>paying fair</span>?</h1>
-    <p>Free checkers that compare what you pay with homes and people like you, using official UK data. No login, no sign-up, about 20 seconds each.</p>
-    <ul>
-      <li>Energy bills<small>What homes like yours near you actually use and pay</small></li>
-      <li>Broadband and mobile<small>Out of contract? See if you are paying more than you need to</small></li>
-      <li>Your car's MOT<small>How likely cars like yours are to pass, and what usually fails</small></li>
-    </ul>
-    <span class="soon-tag">Coming soon</span>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.5"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer></filter></svg>
+<header class="hdr dark" id="hdr">
+ <div class="wrap hdr-in">
+  <a class="logo" href="/" aria-label="Paying Fair home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3d2e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Paying<b>Fair</b></span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/energy/">Energy</a><a href="/broadband/">Broadband</a><a href="/mobile/">Mobile</a><a href="/mot/">MOT</a><a href="/rent/">Rent</a><a href="/salary/">Salary</a><a href="/checkers/">All checkers</a></nav>
+  <a class="btn btn-mint btn-sm btn-hdr" href="/energy/">Check my bill</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<main id="main">
+
+<section class="hero" id="hero">
+ <div class="hero-poster" aria-hidden="true"></div>
+ <div id="street" aria-hidden="true"></div>
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <span class="eyebrow hero-in">Jan 2027 · prices up 26%</span>
+   <h1 class="hero-in">Are you paying more than <em>homes like yours?<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path class="scribble" d="M3 14 C 70 4, 160 4, 297 10" fill="none" stroke="#ffcf5a" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+   <p class="lede hero-in">Put your energy bill next to 3.4 million real homes. Forty seconds, no sign-up, and nothing you type leaves your phone.</p>
+   <form class="pc-form hero-in" action="/energy/" method="get" role="search">
+    <label class="sr" for="pc">Your postcode</label>
+    <input id="pc" name="pc" placeholder="Your postcode, e.g. M1" autocomplete="postal-code" maxlength="8" required>
+    <button class="btn" type="submit">Check <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </form>
+   <p class="hero-note hero-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> We only use the first half. Nothing leaves your device.</p>
+   <div class="hero-stats hero-in">
+    <div><b data-count="3432250" data-fmt="m">3.4m</b>real homes compared</div>
+    <div><b data-count="2180" data-fmt="gbp">£2,180</b>typical yearly bill from Jan</div>
+    <div><b>0</b>sign-ups or emails</div>
+   </div>
+   <nav class="hero-more hero-in" aria-label="Other checkers"><span>Also check</span><a href="/broadband/">Broadband</a><a href="/mobile/">Mobile</a><a href="/mot/">MOT</a><a href="/council-tax/">Council tax</a><a href="/rent/">Rent</a><a href="/salary/">Salary</a><a href="/car-costs/">Car costs</a><a href="/solar/">Solar</a></nav>
   </div>
+  <div class="hero-spacer"></div>
+ </div>
+ <div class="hero-receipt" aria-hidden="true"><div class="receipt">
+<div class="rc-head"><b>Homes like yours</b>Energy, per year</div><p class="rc-meta">Semi · West Midlands · Jan 2027</p><hr class="rc-hr">
+<div class="rc-line"><span>Electricity 2,700 kWh</span><span>£865</span></div>
+<div class="rc-line"><span>Gas 10,600 kWh</span><span>£1,154</span></div>
+<div class="rc-line"><span>Standing charges</span><span>£315</span></div><hr class="rc-hr">
+<div class="rc-total"><span>TYPICAL</span><span>£2,334</span></div>
+<div class="rc-you"><span>YOU</span><b>£????</b></div>
+<div class="rc-bar"></div><div class="rc-foot">PAYINGFAIR.CO.UK</div></div></div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">How it works</span><h2>Not an average. <span class="mark">Homes like yours.</span></h2></div>
+  <div class="steps">
+   <div class="step rv"><div class="ic"><i data-lucide="house"></i></div><h3>Tell us about your home</h3><p>Semi, flat, Victorian terrace? Age, size, heating. A few taps and no address.</p></div>
+   <div class="step rv"><div class="ic"><i data-lucide="scan-search"></i></div><h3>We find your lookalikes</h3><p>A model trained on 3.4 million real meter readings knows what homes like yours use, and how much that swings.</p></div>
+   <div class="step rv"><div class="ic"><i data-lucide="stamp"></i></div><h3>Get your verdict</h3><p>Paying fair, overpaying, or doing better than most. Then what to do about it, in plain English.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec paper-sec" style="overflow:hidden"><div class="wrap">
+<div class="sec-head row rv"><div><span class="eyebrow">Real homes, real meters</span><h2>Seven homes. Wildly different bills.</h2></div><div class="sw-nav"><button type="button" class="sw-prev" aria-label="Previous">←</button><button type="button" class="sw-next" aria-label="Next">→</button></div></div>
+<div class="swiper homes-sw rv"><div class="swiper-wrapper"><div class="swiper-slide"><a class="home-card" href="/energy/average-bill/london/mid-terrace-house/"><div class="hc-ill"><svg viewBox="0 0 150 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M4 104V50l12-14h118l12 14v54" fill="#fff"/><path d="M52 50v54M98 50v54" stroke-dasharray="4 4"/><rect x="66" y="76" width="18" height="28" fill="#ffe14d"/><rect x="62" y="56" width="26" height="12"/><rect x="16" y="56" width="22" height="12"/><rect x="112" y="56" width="22" height="12"/></svg></div>
+<span class="hc-r">LONDON · 52,369 HOMES</span><h3>Victorian mid-terrace</h3><span class="hc-n">£2,720</span>
+<span class="hc-r">a year, typical. Middle half £2,070 to £3,580</span><span class="hc-bar"><i style="left:31%;width:23%"></i></span></a></div><div class="swiper-slide"><a class="home-card" href="/energy/average-bill/yorkshire/semi-detached-house/"><div class="hc-ill"><svg viewBox="0 0 150 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M12 104V54l36-30 27 22 27-22 36 30v50" fill="#fff"/><path d="M75 46v58"/><rect x="38" y="78" width="16" height="26" fill="#ffe14d"/><rect x="96" y="78" width="16" height="26"/><rect x="24" y="58" width="14" height="12"/><rect x="112" y="58" width="14" height="12"/></svg></div>
+<span class="hc-r">YORKSHIRE · 63,568 HOMES</span><h3>1930s semi</h3><span class="hc-n">£2,440</span>
+<span class="hc-r">a year, typical. Middle half £1,930 to £3,050</span><span class="hc-bar"><i style="left:29%;width:17%"></i></span></a></div><div class="swiper-slide"><a class="home-card" href="/energy/average-bill/south-east/flat/"><div class="hc-ill"><svg viewBox="0 0 150 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M40 104V8h70v96" fill="#fff"/><rect x="52" y="20" width="14" height="12"/><rect x="84" y="20" width="14" height="12" fill="#ffe14d"/><rect x="52" y="44" width="14" height="12"/><rect x="84" y="44" width="14" height="12"/><rect x="52" y="68" width="14" height="12"/><rect x="84" y="68" width="14" height="12"/><rect x="68" y="88" width="14" height="16"/></svg></div>
+<span class="hc-r">SOUTH EAST · 43,537 HOMES</span><h3>New-build flat</h3><span class="hc-n">£1,270</span>
+<span class="hc-r">a year, typical. Middle half £820 to £1,890</span><span class="hc-bar"><i style="left:12%;width:16%"></i></span></a></div><div class="swiper-slide"><a class="home-card" href="/energy/average-bill/east-midlands/detached-house/"><div class="hc-ill"><svg viewBox="0 0 150 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M30 104V52L75 18l45 34v52" fill="#fff"/><path d="M22 58L75 16l53 42"/><rect x="65" y="74" width="20" height="30" fill="#ffe14d"/><rect x="42" y="60" width="16" height="14"/><rect x="92" y="60" width="16" height="14"/><path d="M98 34V20h10v22"/></svg></div>
+<span class="hc-r">EAST MIDLANDS · 23,220 HOMES</span><h3>80s detached</h3><span class="hc-n">£2,660</span>
+<span class="hc-r">a year, typical. Middle half £2,110 to £3,350</span><span class="hc-bar"><i style="left:32%;width:19%"></i></span></a></div><div class="swiper-slide"><a class="home-card" href="/energy/average-bill/south-west/bungalow/"><div class="hc-ill"><svg viewBox="0 0 150 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M14 104V64l61-34 61 34v40" fill="#fff"/><rect x="66" y="78" width="18" height="26" fill="#ffe14d"/><rect x="30" y="72" width="22" height="14"/><rect x="98" y="72" width="22" height="14"/></svg></div>
+<span class="hc-r">SOUTH WEST · 23,652 HOMES</span><h3>Post-war bungalow</h3><span class="hc-n">£2,160</span>
+<span class="hc-r">a year, typical. Middle half £1,560 to £2,880</span><span class="hc-bar"><i style="left:24%;width:20%"></i></span></a></div><div class="swiper-slide"><a class="home-card" href="/energy/average-bill/wales/end-terrace-house/"><div class="hc-ill"><svg viewBox="0 0 150 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M4 104V50l14-16h114l14 16v54" fill="#fff"/><path d="M56 50v54M102 50v54" stroke-dasharray="4 4"/><rect x="16" y="76" width="18" height="28" fill="#ffe14d"/><rect x="16" y="56" width="26" height="12"/><rect x="66" y="56" width="26" height="12"/></svg></div>
+<span class="hc-r">WALES · 6,332 HOMES</span><h3>Old end-terrace</h3><span class="hc-n">£2,420</span>
+<span class="hc-r">a year, typical. Middle half £1,750 to £3,150</span><span class="hc-bar"><i style="left:26%;width:21%"></i></span></a></div><div class="swiper-slide"><a class="home-card" href="/energy/average-bill/north-west/detached-house/"><div class="hc-ill"><svg viewBox="0 0 150 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M30 104V52L75 18l45 34v52" fill="#fff"/><path d="M22 58L75 16l53 42"/><rect x="65" y="74" width="20" height="30" fill="#ffe14d"/><rect x="42" y="60" width="16" height="14"/><rect x="92" y="60" width="16" height="14"/><path d="M98 34V20h10v22"/></svg></div>
+<span class="hc-r">NORTH WEST · 5,266 HOMES</span><h3>Victorian detached</h3><span class="hc-n">£3,440</span>
+<span class="hc-r">a year, typical. Middle half £1,990 to £5,090</span><span class="hc-bar"><i style="left:30%;width:47%"></i></span></a></div></div></div>
+<p class="small muted">Typical yearly gas and electricity at January 2027 prices, Direct Debit. From DESNZ NEED 2026 meter readings.</p></div></section>
+<section class="sec">
+ <div class="wrap">
+  <div class="band rv">
+   <div><b data-count="3432250" data-fmt="m">3.4m</b><span>homes in the training data, with real 2024 meter readings</span></div>
+   <div><b>£1,530 to £2,960</b><span>what the middle half of homes will pay a year from January</span></div>
+   <div><b>£1,430</b><span>gap between them, often for similar homes</span></div>
+   <div><b>14</b><span>price regions, each with its own rates</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec paper-sec">
+ <div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Checkers</span><h2>One question, asked properly: <span class="mark">am I being had?</span></h2></div>
+  <div class="checkers">
+   <a class="ck ck-energy rv" href="/energy/">
+    <span class="pill live">Live now</span>
+    <h3>Energy bill checker</h3>
+    <p>Gas and electricity, compared with homes of the same type, age and size in your region, at January's new prices.</p>
+    <span class="go">Check my bill <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <div class="ck-art" id="mini-street" aria-hidden="true"><svg viewBox="0 0 490 240" preserveAspectRatio="xMidYMax meet" width="100%" height="100%"><g class="mh" style="--d:0.00s" opacity=".85"><rect x="10" y="130" width="64" height="70" rx="6" fill="#b8f2c9"/><path d="M6 134 L42 102 L78 134Z" fill="#b8f2c9"/><rect x="22" y="144" width="14" height="14" rx="2" fill="#0b2e22" opacity=".35"/><rect x="48" y="144" width="14" height="14" rx="2" fill="#0b2e22" opacity=".35"/><rect x="34" y="176" width="16" height="24" rx="2" fill="#0b2e22" opacity=".4"/></g><g class="mh" style="--d:0.08s" opacity=".85"><rect x="90" y="108" width="64" height="92" rx="6" fill="#b8f2c9"/><path d="M86 112 L122 80 L158 112Z" fill="#b8f2c9"/><rect x="102" y="122" width="14" height="14" rx="2" fill="#0b2e22" opacity=".35"/><rect x="128" y="122" width="14" height="14" rx="2" fill="#0b2e22" opacity=".35"/><rect x="114" y="176" width="16" height="24" rx="2" fill="#0b2e22" opacity=".4"/></g><g class="mh" style="--d:0.16s" opacity=".85"><rect x="170" y="136" width="64" height="64" rx="6" fill="#b8f2c9"/><path d="M166 140 L202 108 L238 140Z" fill="#b8f2c9"/><rect x="182" y="150" width="14" height="14" rx="2" fill="#0b2e22" opacity=".35"/><rect x="208" y="150" width="14" height="14" rx="2" fill="#0b2e22" opacity=".35"/><rect x="194" y="176" width="16" height="24" rx="2" fill="#0b2e22" opacity=".4"/></g><g class="mh" style="--d:0.24s" opacity="1"><rect x="250" y="96" width="64" height="104" rx="6" fill="#ffcf5a"/><path d="M246 100 L282 68 L318 100Z" fill="#ffcf5a"/><rect x="262" y="110" width="14" height="14" rx="2" fill="#0b2e22" opacity=".35"/><rect x="288" y="110" width="14" height="14" rx="2" fill="#0b2e22" opacity=".35"/><rect x="274" y="176" width="16" height="24" rx="2" fill="#0b2e22" opacity=".4"/></g><g class="mh" style="--d:0.32s" opacity=".85"><rect x="330" y="122" width="64" height="78" rx="6" fill="#b8f2c9"/><path d="M326 126 L362 94 L398 126Z" fill="#b8f2c9"/><rect x="342" y="136" width="14" height="14" rx="2" fill="#0b2e22" opacity=".35"/><rect x="368" y="136" width="14" height="14" rx="2" fill="#0b2e22" opacity=".35"/><rect x="354" y="176" width="16" height="24" rx="2" fill="#0b2e22" opacity=".4"/></g><g class="mh" style="--d:0.40s" opacity=".85"><rect x="410" y="112" width="64" height="88" rx="6" fill="#b8f2c9"/><path d="M406 116 L442 84 L478 116Z" fill="#b8f2c9"/><rect x="422" y="126" width="14" height="14" rx="2" fill="#0b2e22" opacity=".35"/><rect x="448" y="126" width="14" height="14" rx="2" fill="#0b2e22" opacity=".35"/><rect x="434" y="176" width="16" height="24" rx="2" fill="#0b2e22" opacity=".4"/></g><rect x="0" y="200" width="490" height="40" fill="#0a2a1f"/><g font-family="Instrument Sans,sans-serif" font-weight="700" font-size="13"><rect x="236" y="40" width="92" height="30" rx="8" fill="#fff"/><text x="282" y="60" text-anchor="middle" fill="#0a231a">You: £2,640</text></g></svg></div>
+   </a>
+   <a class="ck rv" href="/broadband/"><span class="pill live">Live now</span><h3>Broadband checker</h3><p>Your bill against what Ofcom found people with the same package pay, in and out of contract, and the speeds your postcode can get.</p><span class="go">Check my broadband <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ck rv" href="/mobile/"><span class="pill live">Live now</span><h3>Mobile bill checker</h3><p>Your phone bill against SIM-only prices for the data you actually use, with network coverage where you live.</p><span class="go">Check my phone bill <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ck rv" href="/mot/"><span class="pill live">Live now</span><h3>MOT checker</h3><p>Will your car pass its MOT? See how cars like yours do and what usually fails, from 28 million real tests.</p><span class="go">Check my car <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ck rv" href="/council-tax/"><span class="pill live">Live now</span><h3>Council tax band checker</h3><p>Which bands are homes like yours in across your council, and what each band costs this year.</p><span class="go">Check my band <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ck rv" href="/rent/"><span class="pill live">Live now</span><h3>Rent checker</h3><p>Your rent against the average for homes with the same bedrooms in your area, and how fast rents are rising.</p><span class="go">Check my rent <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ck rv" href="/salary/"><span class="pill live">Live now</span><h3>Salary checker</h3><p>Your pay against people in the same job, region and age, from the ONS survey of 362 jobs.</p><span class="go">Check my pay <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ck rv" href="/car-costs/"><span class="pill live">Live now</span><h3>Car running costs</h3><p>What a car really costs a year in fuel, tax and MOT, at real-world economy. Compare two cars before you buy.</p><span class="go">Compare cars <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="ck rv" href="/solar/"><span class="pill live">Live now</span><h3>Solar panel checker</h3><p>What panels would make on your roof, what they cost from real installs, and how long they take to pay back.</p><span class="go">Check my roof <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+   <a class="ck rv" href="/energy/price-cap/"><span class="pill">Guide</span><h3>Price cap by region</h3><p>January's unit rates and standing charges for all 14 regions, and what they mean for your home.</p><span class="go">See the rates <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+   <a class="ck rv" href="/energy/average-bill/"><span class="pill">Data</span><h3>Typical bills</h3><p>What homes like yours pay, by region, home type, age and size. From real meter readings.</p><span class="go">Browse typical bills <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+ </div>
+</section>
+
+<section class="sec dark-sec">
+ <div class="wrap cap">
+  <div class="rv">
+   <span class="eyebrow">Price cap, 1 January to 31 March 2027</span>
+   <h2>Bills jump 26% on New Year's Day</h2>
+   <p class="lede">Ofgem's "typical" household goes from £1,723 to £2,166 a year. Trouble is, nobody's typical. A draughty Victorian semi can pay double that, a new-build flat half. So we skip the average and compare you with homes like yours.</p>
+   <a class="btn btn-mint" href="/energy/price-cap/">Rates for your region <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="cap-card rv">
+   <div class="cap-big" data-count="26" data-fmt="pct">+26%</div>
+   <p class="muted" style="color:#a9cdbb">rise in the typical bill</p>
+   <div class="cap-row"><span>Electricity unit rate</span><b class="up">32.69p</b></div>
+   <div class="cap-row"><span>Electricity standing charge</span><b>54.77p/day</b></div>
+   <div class="cap-row"><span>Gas unit rate</span><b class="up">10.96p</b></div>
+   <div class="cap-row"><span>Gas standing charge</span><b>29.65p/day</b></div>
+   <p class="small" style="color:#8aa096;margin:14px 0 0">GB averages, Direct Debit. Source: Ofgem.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <div class="sec-head center rv"><span class="eyebrow">FAQ</span><h2>Things people ask</h2></div>
+  <div class="faq"><details class="rv"><summary>Where do the numbers come from?</summary><div><p>From the government's National Energy Efficiency Data-Framework (NEED): real 2024 meter readings from 3.4 million homes in England and Wales, linked to each home's type, age, size and energy rating. We price that usage at Ofgem's price cap rates for your region from 1 January to 31 March 2027.</p></div></details><details class="rv"><summary>Do you need my address or email?</summary><div><p>No. We only use the first half of your postcode to find your price region, and the whole check runs in your browser. Nothing you type is sent to us or anyone else.</p></div></details><details class="rv"><summary>What does “homes like yours” mean?</summary><div><p>Homes in your region with the same type, age, floor area and heating, plus energy rating and council tax band if you know them. Our model learned from millions of real homes what that kind of home typically uses, and how much that varies.</p></div></details><details class="rv"><summary>Is this financial advice?</summary><div><p>No. It's an estimate to help you spot if something looks off, such as a bill that's much higher than similar homes. Your own meter readings always win.</p></div></details><details class="rv"><summary>How do you make money?</summary><div><p>If you choose to switch or buy something through a link marked <b>Ad</b>, the company may pay us a fee. It never changes your result, and we never link to loans, credit or insurance. <a href="/how-we-make-money/">More on how we make money</a>.</p></div></details><details class="rv"><summary>Does it work in Scotland or Northern Ireland?</summary><div><p>Scotland, yes. The government's Scottish tables show homes there use a little more energy than similar homes in the north of England (about 4% more electricity and 6% more gas, comparing like with like), and we adjust for that by home type, age and heating. Northern Ireland has a different energy market, so it isn't covered yet.</p></div></details></div>
+ </div>
+</section>
+<section class="sec-sm"><div class="wrap"><div class="cta-band rv">
+<div><h2>See what homes like yours pay</h2><p>Takes about 40 seconds. No sign-up, nothing leaves your device.</p></div><a class="btn btn-mint" href="/energy/">Check my bill <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
+
 </main>
-<footer>&copy; 2026 Paying Fair. Estimates only, not financial advice.</footer>
+<footer class="ftr">
+ <div class="wrap">
+  <div class="ftr-grid">
+   <div>
+    <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3d2e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Paying<b>Fair</b></span></a>
+    <p>Free checkers that show what people like you actually pay, built from official data on millions of homes, cars, jobs and bills. No sign-up, and your answers never leave your device.</p>
+    <p class="small">Estimates only, not financial advice.</p>
+   </div>
+   <div><h4>Checkers</h4><ul><li><a href="/energy/">Energy bill checker</a></li><li><a href="/energy/price-cap/">Price cap by region</a></li><li><a href="/energy/average-bill/">Typical bills</a></li><li><a href="/mot/">MOT checker</a></li><li><a href="/council-tax/">Council tax band checker</a></li><li><a href="/rent/">Rent checker</a></li><li><a href="/salary/">Salary checker</a></li><li><a href="/car-costs/">Car running costs</a></li><li><a href="/broadband/">Broadband checker</a></li><li><a href="/mobile/">Mobile bill checker</a></li><li><a href="/solar/">Solar panel checker</a></li><li><a href="/checkers/">All checkers</a></li></ul></div>
+   <div><h4>Typical bills</h4><ul><li><a href="/energy/average-bill/north-east/">North East England</a></li><li><a href="/energy/average-bill/north-west/">North West England</a></li><li><a href="/energy/average-bill/yorkshire/">Yorkshire and the Humber</a></li><li><a href="/energy/average-bill/east-midlands/">East Midlands</a></li><li><a href="/energy/average-bill/west-midlands/">West Midlands</a></li><li><a href="/energy/average-bill/east-of-england/">East of England</a></li><li><a href="/energy/average-bill/">All regions</a></li></ul></div>
+   <div><h4>About</h4><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/how-we-make-money/">How we make money</a></li><li><a href="/about/">About us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:hello@payingfair.co.uk">hello@payingfair.co.uk</a></li></ul></div>
+  </div>
+  <div class="ftr-bottom">
+   <span>© 2026 Paying Fair. Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ, Ofgem, Ofcom, DVSA, VCA, VOA, MHCLG, ONS).</span>
+  </div>
+ </div>
+</footer>
+<div id="consent" class="consent" hidden>
+ <p>Can we use analytics cookies to see which pages help people? They never see your postcode, answers or bill. No ads, and we never sell data. <a href="/privacy/">Details</a></p>
+ <div class="consent-b"><button type="button" data-consent="no" class="btn btn-ghost btn-sm">No thanks</button><button type="button" data-consent="yes" class="btn btn-sm">Accept</button></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js" defer></script>
+<script src="/static/js/main.js?v=20261230b" defer></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="/static/js/street.js?v=20261230b"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.2.6/swiper-bundle.min.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,348 @@
+{
+ "period": "1 January to 31 March 2027",
+ "source": "Ofgem, Energy price cap levels 1 January to 31 March 2027",
+ "rates": {
+  "direct_debit": {
+   "North Western England": {
+    "gas_unit_p": 10.854,
+    "gas_sc_p": 29.78,
+    "elec_unit_p": 32.849,
+    "elec_sc_p": 45.625,
+    "e7_nil": 164.34,
+    "e7_typ": 1232.84
+   },
+   "North Eastern England": {
+    "gas_unit_p": 10.916,
+    "gas_sc_p": 29.771,
+    "elec_unit_p": 31.688,
+    "elec_sc_p": 61.512,
+    "e7_nil": 222.1,
+    "e7_typ": 1256.59
+   },
+   "Yorkshire": {
+    "gas_unit_p": 10.887,
+    "gas_sc_p": 29.734,
+    "elec_unit_p": 32.108,
+    "elec_sc_p": 61.586,
+    "e7_nil": 222.62,
+    "e7_typ": 1273.33
+   },
+   "Northern Scotland": {
+    "gas_unit_p": 10.863,
+    "gas_sc_p": 29.843,
+    "elec_unit_p": 32.398,
+    "elec_sc_p": 55.071,
+    "e7_nil": 202.31,
+    "e7_typ": 1258.7
+   },
+   "Southern England": {
+    "gas_unit_p": 11.159,
+    "gas_sc_p": 29.101,
+    "elec_unit_p": 32.777,
+    "elec_sc_p": 47.737,
+    "e7_nil": 173.89,
+    "e7_typ": 1242.67
+   },
+   "Southern Scotland": {
+    "gas_unit_p": 10.863,
+    "gas_sc_p": 29.857,
+    "elec_unit_p": 32.566,
+    "elec_sc_p": 61.334,
+    "e7_nil": 224.71,
+    "e7_typ": 1286.19
+   },
+   "Merseyside and Northern Wales": {
+    "gas_unit_p": 10.897,
+    "gas_sc_p": 30.056,
+    "elec_unit_p": 34.437,
+    "elec_sc_p": 67.595,
+    "e7_nil": 244.13,
+    "e7_typ": 1363.17
+   },
+   "London": {
+    "gas_unit_p": 11.137,
+    "gas_sc_p": 30.185,
+    "elec_unit_p": 33.078,
+    "elec_sc_p": 42.879,
+    "e7_nil": 155.17,
+    "e7_typ": 1230.66
+   },
+   "South Eastern England": {
+    "gas_unit_p": 11.038,
+    "gas_sc_p": 29.207,
+    "elec_unit_p": 33.288,
+    "elec_sc_p": 52.247,
+    "e7_nil": 191.3,
+    "e7_typ": 1274.06
+   },
+   "Eastern England": {
+    "gas_unit_p": 10.916,
+    "gas_sc_p": 29.771,
+    "elec_unit_p": 33.052,
+    "elec_sc_p": 51.756,
+    "e7_nil": 189.29,
+    "e7_typ": 1266.35
+   },
+   "East Midlands": {
+    "gas_unit_p": 10.815,
+    "gas_sc_p": 29.365,
+    "elec_unit_p": 31.653,
+    "elec_sc_p": 51.381,
+    "e7_nil": 185.88,
+    "e7_typ": 1220.53
+   },
+   "West Midlands": {
+    "gas_unit_p": 10.893,
+    "gas_sc_p": 29.676,
+    "elec_unit_p": 31.996,
+    "elec_sc_p": 57.159,
+    "e7_nil": 207.22,
+    "e7_typ": 1254.17
+   },
+   "South Western England": {
+    "gas_unit_p": 11.108,
+    "gas_sc_p": 29.265,
+    "elec_unit_p": 32.858,
+    "elec_sc_p": 55.51,
+    "e7_nil": 203.35,
+    "e7_typ": 1273.03
+   },
+   "Southern Wales": {
+    "gas_unit_p": 11.077,
+    "gas_sc_p": 29.935,
+    "elec_unit_p": 32.918,
+    "elec_sc_p": 55.345,
+    "e7_nil": 199.01,
+    "e7_typ": 1272.95
+   }
+  },
+  "standard_credit": {
+   "North Western England": {
+    "gas_unit_p": 11.437,
+    "gas_sc_p": 37.38,
+    "elec_unit_p": 34.683,
+    "elec_sc_p": 53.622,
+    "e7_nil": 195.53,
+    "e7_typ": 1323.33
+   },
+   "North Eastern England": {
+    "gas_unit_p": 11.502,
+    "gas_sc_p": 37.38,
+    "elec_unit_p": 33.462,
+    "elec_sc_p": 70.477,
+    "e7_nil": 256.96,
+    "e7_typ": 1348.94
+   },
+   "Yorkshire": {
+    "gas_unit_p": 11.471,
+    "gas_sc_p": 37.38,
+    "elec_unit_p": 33.904,
+    "elec_sc_p": 70.537,
+    "e7_nil": 257.18,
+    "e7_typ": 1366.23
+   },
+   "Northern Scotland": {
+    "gas_unit_p": 11.446,
+    "gas_sc_p": 37.38,
+    "elec_unit_p": 34.21,
+    "elec_sc_p": 63.548,
+    "e7_nil": 231.71,
+    "e7_typ": 1346.79
+   },
+   "Southern England": {
+    "gas_unit_p": 11.758,
+    "gas_sc_p": 37.371,
+    "elec_unit_p": 34.608,
+    "elec_sc_p": 56.301,
+    "e7_nil": 205.3,
+    "e7_typ": 1333.39
+   },
+   "Southern Scotland": {
+    "gas_unit_p": 11.446,
+    "gas_sc_p": 37.38,
+    "elec_unit_p": 34.387,
+    "elec_sc_p": 70.06,
+    "e7_nil": 255.45,
+    "e7_typ": 1375.88
+   },
+   "Merseyside and Northern Wales": {
+    "gas_unit_p": 11.482,
+    "gas_sc_p": 37.38,
+    "elec_unit_p": 36.361,
+    "elec_sc_p": 76.597,
+    "e7_nil": 279.3,
+    "e7_typ": 1460.47
+   },
+   "London": {
+    "gas_unit_p": 11.735,
+    "gas_sc_p": 37.371,
+    "elec_unit_p": 34.924,
+    "elec_sc_p": 50.403,
+    "e7_nil": 183.81,
+    "e7_typ": 1318.96
+   },
+   "South Eastern England": {
+    "gas_unit_p": 11.63,
+    "gas_sc_p": 37.374,
+    "elec_unit_p": 35.148,
+    "elec_sc_p": 61.068,
+    "e7_nil": 222.69,
+    "e7_typ": 1365.54
+   },
+   "Eastern England": {
+    "gas_unit_p": 11.502,
+    "gas_sc_p": 37.38,
+    "elec_unit_p": 34.898,
+    "elec_sc_p": 60.504,
+    "e7_nil": 220.62,
+    "e7_typ": 1357.46
+   },
+   "East Midlands": {
+    "gas_unit_p": 11.395,
+    "gas_sc_p": 37.383,
+    "elec_unit_p": 33.423,
+    "elec_sc_p": 59.923,
+    "e7_nil": 218.49,
+    "e7_typ": 1310.58
+   },
+   "West Midlands": {
+    "gas_unit_p": 11.478,
+    "gas_sc_p": 37.38,
+    "elec_unit_p": 33.784,
+    "elec_sc_p": 65.866,
+    "e7_nil": 240.15,
+    "e7_typ": 1345.24
+   },
+   "South Western England": {
+    "gas_unit_p": 11.704,
+    "gas_sc_p": 37.374,
+    "elec_unit_p": 34.694,
+    "elec_sc_p": 64.433,
+    "e7_nil": 234.95,
+    "e7_typ": 1364.03
+   },
+   "Southern Wales": {
+    "gas_unit_p": 11.671,
+    "gas_sc_p": 37.374,
+    "elec_unit_p": 34.757,
+    "elec_sc_p": 63.808,
+    "e7_nil": 232.66,
+    "e7_typ": 1366.22
+   }
+  },
+  "prepayment": {
+   "North Western England": {
+    "gas_unit_p": 10.486,
+    "gas_sc_p": 29.78,
+    "elec_unit_p": 31.85,
+    "elec_sc_p": 45.625,
+    "e7_nil": 164.34,
+    "e7_typ": 1200.41
+   },
+   "North Eastern England": {
+    "gas_unit_p": 10.568,
+    "gas_sc_p": 29.771,
+    "elec_unit_p": 30.725,
+    "elec_sc_p": 61.512,
+    "e7_nil": 222.1,
+    "e7_typ": 1225.19
+   },
+   "Yorkshire": {
+    "gas_unit_p": 10.518,
+    "gas_sc_p": 29.734,
+    "elec_unit_p": 31.132,
+    "elec_sc_p": 61.586,
+    "e7_nil": 222.62,
+    "e7_typ": 1241.44
+   },
+   "Northern Scotland": {
+    "gas_unit_p": 10.479,
+    "gas_sc_p": 29.843,
+    "elec_unit_p": 31.412,
+    "elec_sc_p": 55.071,
+    "e7_nil": 202.31,
+    "e7_typ": 1226.63
+   },
+   "Southern England": {
+    "gas_unit_p": 10.845,
+    "gas_sc_p": 29.101,
+    "elec_unit_p": 31.78,
+    "elec_sc_p": 47.737,
+    "e7_nil": 173.89,
+    "e7_typ": 1210.22
+   },
+   "Southern Scotland": {
+    "gas_unit_p": 10.479,
+    "gas_sc_p": 29.857,
+    "elec_unit_p": 31.576,
+    "elec_sc_p": 61.334,
+    "e7_nil": 224.71,
+    "e7_typ": 1253.98
+   },
+   "Merseyside and Northern Wales": {
+    "gas_unit_p": 10.526,
+    "gas_sc_p": 30.056,
+    "elec_unit_p": 33.39,
+    "elec_sc_p": 67.595,
+    "e7_nil": 244.13,
+    "e7_typ": 1329.22
+   },
+   "London": {
+    "gas_unit_p": 10.805,
+    "gas_sc_p": 30.185,
+    "elec_unit_p": 32.072,
+    "elec_sc_p": 42.879,
+    "e7_nil": 155.17,
+    "e7_typ": 1198.02
+   },
+   "South Eastern England": {
+    "gas_unit_p": 10.689,
+    "gas_sc_p": 29.207,
+    "elec_unit_p": 32.276,
+    "elec_sc_p": 52.247,
+    "e7_nil": 191.3,
+    "e7_typ": 1241.2
+   },
+   "Eastern England": {
+    "gas_unit_p": 10.568,
+    "gas_sc_p": 29.771,
+    "elec_unit_p": 32.047,
+    "elec_sc_p": 51.756,
+    "e7_nil": 189.29,
+    "e7_typ": 1233.66
+   },
+   "East Midlands": {
+    "gas_unit_p": 10.443,
+    "gas_sc_p": 29.365,
+    "elec_unit_p": 30.69,
+    "elec_sc_p": 51.381,
+    "e7_nil": 185.88,
+    "e7_typ": 1189.11
+   },
+   "West Midlands": {
+    "gas_unit_p": 10.544,
+    "gas_sc_p": 29.676,
+    "elec_unit_p": 31.023,
+    "elec_sc_p": 57.159,
+    "e7_nil": 207.22,
+    "e7_typ": 1222.41
+   },
+   "South Western England": {
+    "gas_unit_p": 10.793,
+    "gas_sc_p": 29.265,
+    "elec_unit_p": 31.858,
+    "elec_sc_p": 55.51,
+    "e7_nil": 203.35,
+    "e7_typ": 1240.57
+   },
+   "Southern Wales": {
+    "gas_unit_p": 10.702,
+    "gas_sc_p": 29.935,
+    "elec_unit_p": 31.917,
+    "elec_sc_p": 55.345,
+    "e7_nil": 199.01,
+    "e7_typ": 1240.35
+   }
+  }
+ }
+}

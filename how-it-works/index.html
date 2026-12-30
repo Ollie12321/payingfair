@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How it works: the data and model behind Paying Fair</title>
+<meta name="description" content="How Paying Fair compares your energy bill with 3.4 million real homes: NEED data, a LightGBM model, Ofgem rates, and a privacy-first checker.">
+<link rel="canonical" href="https://payingfair.co.uk/how-it-works/">
+
+<meta name="theme-color" content="#0f3d2e">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Paying Fair">
+<meta property="og:title" content="How it works: the data and model behind Paying Fair"><meta property="og:description" content="How Paying Fair compares your energy bill with 3.4 million real homes: NEED data, a LightGBM model, Ofgem rates, and a privacy-first checker.">
+<meta property="og:url" content="https://payingfair.co.uk/how-it-works/"><meta property="og:image" content="https://payingfair.co.uk/static/img/og-site.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/img/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=young-serif:400|atkinson-hyperlegible:400,700|ibm-plex-mono:400,500,600&display=swap">
+<link rel="stylesheet" href="/static/css/site.css?v=20261230b">
+
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+if(/(^|\.)payingfair\.co\.uk$/.test(location.hostname)){
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+if(localStorage.getItem('pf_consent')==='yes'){gtag('consent','update',{analytics_storage:'granted'});}
+var u=new URL(location.href);u.searchParams.delete('pc');
+gtag('js',new Date());gtag('config','G-7HBTGFYKS0',{page_location:u.href,allow_google_signals:false,allow_ad_personalization_signals:false});
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7HBTGFYKS0';document.head.appendChild(s);
+}
+</script>
+<script>document.documentElement.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced')</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.5"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer></filter></svg>
+<header class="hdr" id="hdr">
+ <div class="wrap hdr-in">
+  <a class="logo" href="/" aria-label="Paying Fair home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3d2e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Paying<b>Fair</b></span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/energy/">Energy</a><a href="/broadband/">Broadband</a><a href="/mobile/">Mobile</a><a href="/mot/">MOT</a><a href="/rent/">Rent</a><a href="/salary/">Salary</a><a href="/checkers/">All checkers</a></nav>
+  <a class="btn btn-mint btn-sm btn-hdr" href="/energy/">Check my bill</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<main id="main">
+<section class="phead"><div class="narrow"><div class="crumbs"><a href="/">Home</a> / How it works</div><span class="eyebrow">Data, model, prices</span><h1>How it works</h1></div></section>
+<section class="sec" style="padding-top:0"><div class="narrow prose">
+<p class="lede">Every number on Paying Fair comes from public data and a model we trained ourselves. Here's exactly how.</p>
+<h2>1. The data: 3.4 million real homes</h2>
+<p>The government's <a href="https://www.gov.uk/government/collections/national-energy-efficiency-data-need-framework" target="_blank" rel="noopener">National Energy Efficiency Data-Framework (NEED)</a> links real gas and electricity meter readings to the type, age, floor area, council tax band and energy rating of each home. DESNZ publishes an anonymised sample of 4 million homes in England and Wales. We use the 3,432,250 with valid 2024 readings.</p>
+<p>The sample doesn't include Scotland, so for Scottish postcodes we start from homes in the north east of England and adjust them using NEED's official Scottish tables. We compare like with like (same home type, age band, number of bedrooms and heating) and scale electricity and gas separately. Scottish homes come out using about 4% more electricity and 6% more gas than their north-east twins. Scottish council tax bands work differently, so we don't ask for one there.</p>
+<h2>2. The model</h2>
+<p>We trained gradient-boosted decision trees (LightGBM) to predict, for any combination of region, home type, age, size, heating, energy rating and council tax band, not just the typical bill but the whole spread: the 10th, 25th, 50th, 75th and 90th percentiles. That spread is what lets us say "you pay more than 70% of homes like yours".</p>
+<h2>How accurate is it?</h2>
+<p>We test the model on 20% of homes it never saw while learning, about 690,000 homes. The test that matters most for a "people like you" checker is whether the ranges are honest: if we say 25% of similar homes pay less than £X, do 25% actually pay less?</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Line</th><th>Should have below it</th><th>Actually had below it</th></tr></thead><tbody><tr><td>Low line (10th percentile)</td><td>10%</td><td class="hi">10.1%</td></tr><tr><td>Lower quartile</td><td>25%</td><td class="hi">25.0%</td></tr><tr><td>Typical (median)</td><td>50%</td><td class="hi">50.0%</td></tr><tr><td>Upper quartile</td><td>75%</td><td class="hi">75.0%</td></tr><tr><td>High line (90th percentile)</td><td>90%</td><td class="hi">89.9%</td></tr></tbody></table></div>
+<p>For the typical figure alone, the model's average miss is £716 a year, against £902 if we gave everyone the same average. A lot of what's left is down to things no dataset records, like how many people live in a home and how warm they keep it.</p>
+<h2>3. Prices</h2>
+<p>We price each home's yearly usage at the <a href="/energy/price-cap/">Ofgem price cap</a> for 1 January to 31 March 2027, for your exact price region and payment method, including standing charges. Your region comes from the first half of your postcode, using Ofgem's own postcode lookup.</p>
+<h2>4. Your privacy</h2>
+<p>Every checker downloads the figures it needs and works everything out in your browser. Your full postcode, car, rent, pay, answers and bill never leave your device. Some checkers download a file for the first half of your postcode, which our host sees like any page request. If you say yes, we use Google Analytics cookies to count visits, but they never receive your postcode, answers or bill.</p>
+<h2>What it can't tell you</h2>
+<ul><li>How many people live in a home, or how warm they keep it. Two identical houses can differ a lot.</li><li>Electricity usage isn't weather-corrected in the source data. Gas is.</li><li>Scotland and Northern Ireland homes aren't in the NEED sample yet.</li><li>Oil, LPG and heat-network homes aren't covered.</li></ul>
+<h2>The other checkers</h2>
+<p><b><a href="/mot/">MOT checker.</a></b> A LightGBM model trained on DVSA's anonymised results for 28.8 million car MOTs in 2024. It learns how make, model, fuel, engine size, age and mileage relate to passing first time. We trained it on January to September and tested it on October to December, where it beat the average for the same model at the same age. <a href="/mot/how-accurate/">Full test results</a>.</p>
+<p><b><a href="/council-tax/">Council tax band checker.</a></b> The Valuation Office Agency's 2026 counts of homes by band, type, bedrooms and build period for every council in England and Wales, combined in your browser, plus each council's band charges for 2026 to 2027 from MHCLG.</p>
+<p><b><a href="/rent/">Rent checker.</a></b> The ONS Price Index of Private Rents: average rents by bedrooms and type of home for every local authority, with five years of history.</p>
+<p><b><a href="/salary/">Salary checker.</a></b> The ONS Annual Survey of Hours and Earnings for April 2026: full-time pay for 362 jobs, adjusted for region and age from the wider job group and tested against every figure ONS publishes. <a href="/salary/#acc">How accurate it is</a>.</p>
+<p><b><a href="/car-costs/">Car running costs.</a></b> The Vehicle Certification Agency's official fuel economy for each model from 2006 to 2026, adjusted to real-world driving using published lab-to-road gaps, priced at DESNZ's weekly pump prices, plus GOV.UK's car tax rates and the MOT fee cap.</p>
+<p><b><a href="/broadband/">Broadband checker.</a></b> Ofcom's figures for what customers actually pay, from the big providers' own data, split by package and by whether they're in contract (Pricing and consumer engagement, February 2026), and Ofcom Connected Nations coverage for every postcode (January 2026).</p>
+<p><b><a href="/mobile/">Mobile bill checker.</a></b> Ofcom's monthly tracking of SIM-only prices by data allowance (September 2025), its figures on how much data people use, and Connected Nations mobile coverage by council.</p>
+<p><b><a href="/solar/">Solar panel checker.</a></b> What real solar systems in your region produced (DESNZ regional load factors, 2014 to 2025), adjusted for your exact area and your roof's direction and pitch using NASA POWER satellite climate data and standard solar physics, MCS's official self-consumption tables, DESNZ installation costs and Ofgem price cap rates. <a href="/solar/#sol-acc">How accurate it is</a>.</p>
+<p class="small muted">Sources: DESNZ, NEED anonymised data 2026 and consumption tables 2026; Ofgem, energy price cap levels 1 January to 31 March 2027; DVSA anonymised MOT data 2024; VOA council tax stock of properties 2026; MHCLG band D council tax 2026 to 2027; ONS Price Index of Private Rents; ONS Annual Survey of Hours and Earnings 2026 (provisional); VCA car fuel data; DESNZ weekly road fuel prices; Ofcom Pricing and consumer engagement 2026 and Connected Nations January 2026; DESNZ solar PV costs and regional load factors; MCS MGD 003 self-consumption tables; NASA POWER climatology. All licensed under the Open Government Licence v3.0, except NASA POWER data (free to use, credited to the NASA Langley Research Center POWER Project) and MCS's self-consumption tables, which MCS publishes for estimating solar performance.</p>
+</div></section>
+</main>
+<footer class="ftr">
+ <div class="wrap">
+  <div class="ftr-grid">
+   <div>
+    <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3d2e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Paying<b>Fair</b></span></a>
+    <p>Free checkers that show what people like you actually pay, built from official data on millions of homes, cars, jobs and bills. No sign-up, and your answers never leave your device.</p>
+    <p class="small">Estimates only, not financial advice.</p>
+   </div>
+   <div><h4>Checkers</h4><ul><li><a href="/energy/">Energy bill checker</a></li><li><a href="/energy/price-cap/">Price cap by region</a></li><li><a href="/energy/average-bill/">Typical bills</a></li><li><a href="/mot/">MOT checker</a></li><li><a href="/council-tax/">Council tax band checker</a></li><li><a href="/rent/">Rent checker</a></li><li><a href="/salary/">Salary checker</a></li><li><a href="/car-costs/">Car running costs</a></li><li><a href="/broadband/">Broadband checker</a></li><li><a href="/mobile/">Mobile bill checker</a></li><li><a href="/solar/">Solar panel checker</a></li><li><a href="/checkers/">All checkers</a></li></ul></div>
+   <div><h4>Typical bills</h4><ul><li><a href="/energy/average-bill/north-east/">North East England</a></li><li><a href="/energy/average-bill/north-west/">North West England</a></li><li><a href="/energy/average-bill/yorkshire/">Yorkshire and the Humber</a></li><li><a href="/energy/average-bill/east-midlands/">East Midlands</a></li><li><a href="/energy/average-bill/west-midlands/">West Midlands</a></li><li><a href="/energy/average-bill/east-of-england/">East of England</a></li><li><a href="/energy/average-bill/">All regions</a></li></ul></div>
+   <div><h4>About</h4><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/how-we-make-money/">How we make money</a></li><li><a href="/about/">About us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:hello@payingfair.co.uk">hello@payingfair.co.uk</a></li></ul></div>
+  </div>
+  <div class="ftr-bottom">
+   <span>© 2026 Paying Fair. Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ, Ofgem, Ofcom, DVSA, VCA, VOA, MHCLG, ONS).</span>
+  </div>
+ </div>
+</footer>
+<div id="consent" class="consent" hidden>
+ <p>Can we use analytics cookies to see which pages help people? They never see your postcode, answers or bill. No ads, and we never sell data. <a href="/privacy/">Details</a></p>
+ <div class="consent-b"><button type="button" data-consent="no" class="btn btn-ghost btn-sm">No thanks</button><button type="button" data-consent="yes" class="btn btn-sm">Accept</button></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js" defer></script>
+<script src="/static/js/main.js?v=20261230b" defer></script>
+
+</body>
+</html>

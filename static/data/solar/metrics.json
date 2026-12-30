@@ -1,0 +1,147 @@
+{
+ "test": {
+  "all 12 regions": {
+   "model_mae_pct": 3.4,
+   "flat_mae_pct": 2.9,
+   "rows": [
+    {
+     "region": "Scotland",
+     "measured": 909,
+     "model": 825,
+     "uk_figure": 919
+    },
+    {
+     "region": "East of England",
+     "measured": 961,
+     "model": 942,
+     "uk_figure": 914
+    },
+    {
+     "region": "West Midlands",
+     "measured": 915,
+     "model": 922,
+     "uk_figure": 918
+    },
+    {
+     "region": "South West",
+     "measured": 942,
+     "model": 982,
+     "uk_figure": 916
+    },
+    {
+     "region": "North West",
+     "measured": 895,
+     "model": 884,
+     "uk_figure": 920
+    },
+    {
+     "region": "Yorkshire and the Humber",
+     "measured": 901,
+     "model": 891,
+     "uk_figure": 920
+    },
+    {
+     "region": "South East",
+     "measured": 966,
+     "model": 970,
+     "uk_figure": 913
+    },
+    {
+     "region": "London",
+     "measured": 867,
+     "model": 958,
+     "uk_figure": 923
+    },
+    {
+     "region": "Wales",
+     "measured": 914,
+     "model": 943,
+     "uk_figure": 919
+    },
+    {
+     "region": "East Midlands",
+     "measured": 935,
+     "model": 919,
+     "uk_figure": 916
+    },
+    {
+     "region": "North East",
+     "measured": 894,
+     "model": 867,
+     "uk_figure": 921
+    }
+   ],
+   "corr": 0.48
+  },
+  "without London": {
+   "model_mae_pct": 2.5,
+   "flat_mae_pct": 2.7,
+   "rows": [
+    {
+     "region": "Scotland",
+     "measured": 909,
+     "model": 832,
+     "uk_figure": 925
+    },
+    {
+     "region": "East of England",
+     "measured": 961,
+     "model": 951,
+     "uk_figure": 919
+    },
+    {
+     "region": "West Midlands",
+     "measured": 915,
+     "model": 931,
+     "uk_figure": 924
+    },
+    {
+     "region": "South West",
+     "measured": 942,
+     "model": 992,
+     "uk_figure": 921
+    },
+    {
+     "region": "North West",
+     "measured": 895,
+     "model": 892,
+     "uk_figure": 926
+    },
+    {
+     "region": "Yorkshire and the Humber",
+     "measured": 901,
+     "model": 899,
+     "uk_figure": 926
+    },
+    {
+     "region": "South East",
+     "measured": 966,
+     "model": 980,
+     "uk_figure": 919
+    },
+    {
+     "region": "Wales",
+     "measured": 914,
+     "model": 952,
+     "uk_figure": 924
+    },
+    {
+     "region": "East Midlands",
+     "measured": 935,
+     "model": 928,
+     "uk_figure": 922
+    },
+    {
+     "region": "North East",
+     "measured": 894,
+     "model": 876,
+     "uk_figure": 927
+    }
+   ],
+   "corr": 0.76
+  }
+ },
+ "fleet_factor": 0.828,
+ "cells": 151,
+ "districts": 2863
+}

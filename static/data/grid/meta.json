@@ -1,0 +1,37 @@
+{
+ "order": [
+  "type",
+  "age",
+  "floor",
+  "epc",
+  "gas(1,0)",
+  "ctax(A-I,unknown)"
+ ],
+ "dims": [
+  6,
+  4,
+  5,
+  6,
+  2,
+  10
+ ],
+ "values": [
+  "cost_q10",
+  "cost_q25",
+  "cost_q50",
+  "cost_q75",
+  "cost_q90",
+  "elec_q50",
+  "gas_q50"
+ ],
+ "gb_rates_p": {
+  "elec": 32.69,
+  "gas": 10.96
+ },
+ "pv_factor": {
+  "cost_gas0": 0.9872368190908982,
+  "elec_gas0": 0.9989087946937214,
+  "cost_gas1": 0.9872368190908982,
+  "elec_gas1": 0.9989087946937214
+ }
+}

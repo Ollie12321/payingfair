@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solar panel calculator: would panels pay off on your roof? | Paying Fair</title>
+<meta name="description" content="What solar panels would make on your roof, what they cost from 264,742 real UK installs, and how long they take to pay back. Free, no sign-up.">
+<link rel="canonical" href="https://payingfair.co.uk/solar/">
+
+<meta name="theme-color" content="#0f3d2e">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Paying Fair">
+<meta property="og:title" content="Solar panel calculator: would panels pay off on your roof? | Paying Fair"><meta property="og:description" content="What solar panels would make on your roof, what they cost from 264,742 real UK installs, and how long they take to pay back. Free, no sign-up.">
+<meta property="og:url" content="https://payingfair.co.uk/solar/"><meta property="og:image" content="https://payingfair.co.uk/static/img/og-solar.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/img/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=young-serif:400|atkinson-hyperlegible:400,700|ibm-plex-mono:400,500,600&display=swap">
+<link rel="stylesheet" href="/static/css/site.css?v=20261230b">
+<link rel="stylesheet" href="/static/css/checker.css?v=20261230b"><link rel="stylesheet" href="/static/css/checkers2.css?v=20261230b">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+if(/(^|\.)payingfair\.co\.uk$/.test(location.hostname)){
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+if(localStorage.getItem('pf_consent')==='yes'){gtag('consent','update',{analytics_storage:'granted'});}
+var u=new URL(location.href);u.searchParams.delete('pc');
+gtag('js',new Date());gtag('config','G-7HBTGFYKS0',{page_location:u.href,allow_google_signals:false,allow_ad_personalization_signals:false});
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7HBTGFYKS0';document.head.appendChild(s);
+}
+</script>
+<script>document.documentElement.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced')</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.5"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1"/></feComponentTransfer></filter></svg>
+<header class="hdr" id="hdr">
+ <div class="wrap hdr-in">
+  <a class="logo" href="/" aria-label="Paying Fair home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3d2e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Paying<b>Fair</b></span></a>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/energy/">Energy</a><a href="/broadband/">Broadband</a><a href="/mobile/">Mobile</a><a href="/mot/">MOT</a><a href="/rent/">Rent</a><a href="/salary/">Salary</a><a href="/checkers/">All checkers</a></nav>
+  <a class="btn btn-mint btn-sm btn-hdr" href="/energy/">Check my bill</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<main id="main">
+
+<section class="ck-hero ck2-hero">
+ <div class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / Solar panel checker</div>
+  <h1>Would solar panels <span class="hl">pay off on your roof?</span></h1>
+  <p class="lede">How much a system like yours would make where you live, what it typically costs from 264,742 real installs, and how long it takes to pay back.</p>
+ </div>
+</section>
+<section class="checker-sec">
+ <div class="wrap ck2-grid">
+  <form class="ck2-form card" id="sol-form" novalidate>
+   <label>First half of your postcode<input id="sol-pc" placeholder="e.g. BS1" autocomplete="off" maxlength="5"></label>
+   <label>Which way the roof faces<select id="sol-az"><option value="0">South</option><option value="45">South-east or south-west</option><option value="90">East or west</option></select></label>
+   <label>Roof pitch<select id="sol-tilt"><option value="20">Shallow (about 20°)</option><option value="35" selected>Typical (about 35°)</option><option value="45">Steep (about 45°)</option></select></label>
+   <label>System size<select id="sol-kw"><option value="2">2 kW (about 5 panels)</option><option value="3">3 kW (about 7 panels)</option><option value="4" selected>4 kW (about 9 panels)</option><option value="5">5 kW (about 11 panels)</option><option value="6">6 kW (about 13 panels)</option></select></label>
+   <label>Electricity you use a year<span class="ck2-unit"><input id="sol-use" type="number" inputmode="numeric" min="500" max="20000" placeholder="2700"><em>kWh</em></span></label>
+   <label>On weekdays you're usually<select id="sol-occ"><option value="Homeallday">Home all day</option><option value="Inhalftheday" selected>In for half the day</option><option value="Outallday">Out all day</option></select></label>
+   <label>Export payment<span class="ck2-unit"><input id="sol-exp" type="number" step="0.1" min="0" max="40" value="12"><em>p a kWh</em></span></label>
+   <button class="btn btn-coral" type="submit">Check my roof <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   <p class="field-msg" id="sol-msg" role="status"></p>
+   <p class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Worked out on your device. We only use the first half of your postcode.</p>
+  </form>
+  <aside class="ck2-side card">
+   <span class="eyebrow">Typical home install</span>
+   <div class="side-big">£1,955</div>
+   <p>per kW for home systems up to 4 kW, April 2025 to March 2026 (DESNZ, from MCS-certified installs, including VAT, which is currently 0% on home solar). A 4 kW system is about £7,818 on average; half of all small installs cost under £6,380.</p>
+  </aside>
+ </div>
+</section>
+<section class="result ck2-result" id="sol-result" hidden>
+ <div class="wrap">
+  <div class="ck2-res-head"><span class="verdict-pill" id="sol-pill">Your roof</span><h2 id="sol-title">—</h2><p class="lede" id="sol-lede"></p></div>
+  <div class="res-grid ck2-boxes">
+   <div class="res-box"><span class="k">Electricity it would make</span><b id="sol-gen">—</b><span class="s">kWh a year</span></div>
+   <div class="res-box"><span class="k">Saving a year</span><b id="sol-save">—</b><span class="s" id="sol-save-s"></span></div>
+   <div class="res-box"><span class="k">Typical cost</span><b id="sol-cost">—</b><span class="s" id="sol-cost-s"></span></div>
+   <div class="res-box"><span class="k">Pays back in</span><b id="sol-pb">—</b><span class="s">at today's prices</span></div>
+  </div>
+  <div class="res-cols">
+   <div class="card"><h3>Electricity made, month by month</h3><div id="sol-chart" class="ck2-chart"></div><p class="small muted" id="sol-chart-s"></p></div>
+   <div class="card"><h3>What to do next</h3><ol class="todo" id="sol-todo"></ol></div>
+  </div>
+  <p class="small muted res-foot">Generation starts from what real systems in your region produced (DESNZ, 2014 to 2025), adjusted for your exact area and your roof using NASA POWER long-term satellite climate averages. Cost from DESNZ solar PV cost data (April 2025 to March 2026). Share used at home from MCS's official look-up tables (MGD 003), the ones installers must use for quotes. Electricity price is Ofgem's cap for your region, 1 January to 31 March 2027. Ignores future price changes and panel ageing beyond 0.5% a year. Climate data from the NASA Langley Research Center (LaRC) POWER Project, funded through the NASA Earth Science/Applied Science Program. <a href="#sol-acc">How accurate is it?</a></p>
+ </div>
+</section>
+<section class="sec" id="sol-acc"><div class="wrap narrow prose"><div class="sec-head"><span class="eyebrow">How accurate is it?</span><h2>Anchored to what real systems made</h2></div>
+<p>The government measures how much electricity solar systems in each region actually produce. We first tested satellite-based physics on its own against those measurements (2014 to 2025), holding each region out in turn so the model never saw the region it was predicting.</p>
+<p>On its own it was typically 3.4% out by region, against 2.9% for one UK-wide figure. It underestimated Scotland by about 9% and overestimated London, where buildings shade many roofs, by about 10%. Physics alone didn't beat the simple average.</p>
+<p>So the checker starts from what real systems in your region made, and uses the physics only for what the measurements can't tell us: how your exact spot compares with the rest of your region, and how much your roof's direction and pitch matter. A south-facing roof at about 35° makes around 1.23 times as much as one facing east or west.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Region</th><th>Measured, kWh per kW a year</th><th>Physics alone</th><th>One UK figure</th></tr></thead><tbody><tr><td>South East</td><td>966</td><td>970</td><td>913</td></tr><tr><td>East of England</td><td>961</td><td>942</td><td>914</td></tr><tr><td>South West</td><td>942</td><td>982</td><td>916</td></tr><tr><td>East Midlands</td><td>935</td><td>919</td><td>916</td></tr><tr><td>West Midlands</td><td>915</td><td>922</td><td>918</td></tr><tr><td>Wales</td><td>914</td><td>943</td><td>919</td></tr><tr><td>Scotland</td><td>909</td><td>825</td><td>919</td></tr><tr><td>Yorkshire and the Humber</td><td>901</td><td>891</td><td>920</td></tr><tr><td>North West</td><td>895</td><td>884</td><td>920</td></tr><tr><td>North East</td><td>894</td><td>867</td><td>921</td></tr><tr><td>London</td><td>867</td><td>958</td><td>923</td></tr></tbody></table></div>
+<p>Your own roof matters most: shading from trees or chimneys can cut output a lot, and an installer's survey is the only way to know.</p></div></section>
+</main>
+<footer class="ftr">
+ <div class="wrap">
+  <div class="ftr-grid">
+   <div>
+    <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3d2e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Paying<b>Fair</b></span></a>
+    <p>Free checkers that show what people like you actually pay, built from official data on millions of homes, cars, jobs and bills. No sign-up, and your answers never leave your device.</p>
+    <p class="small">Estimates only, not financial advice.</p>
+   </div>
+   <div><h4>Checkers</h4><ul><li><a href="/energy/">Energy bill checker</a></li><li><a href="/energy/price-cap/">Price cap by region</a></li><li><a href="/energy/average-bill/">Typical bills</a></li><li><a href="/mot/">MOT checker</a></li><li><a href="/council-tax/">Council tax band checker</a></li><li><a href="/rent/">Rent checker</a></li><li><a href="/salary/">Salary checker</a></li><li><a href="/car-costs/">Car running costs</a></li><li><a href="/broadband/">Broadband checker</a></li><li><a href="/mobile/">Mobile bill checker</a></li><li><a href="/solar/">Solar panel checker</a></li><li><a href="/checkers/">All checkers</a></li></ul></div>
+   <div><h4>Typical bills</h4><ul><li><a href="/energy/average-bill/north-east/">North East England</a></li><li><a href="/energy/average-bill/north-west/">North West England</a></li><li><a href="/energy/average-bill/yorkshire/">Yorkshire and the Humber</a></li><li><a href="/energy/average-bill/east-midlands/">East Midlands</a></li><li><a href="/energy/average-bill/west-midlands/">West Midlands</a></li><li><a href="/energy/average-bill/east-of-england/">East of England</a></li><li><a href="/energy/average-bill/">All regions</a></li></ul></div>
+   <div><h4>About</h4><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/how-we-make-money/">How we make money</a></li><li><a href="/about/">About us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:hello@payingfair.co.uk">hello@payingfair.co.uk</a></li></ul></div>
+  </div>
+  <div class="ftr-bottom">
+   <span>© 2026 Paying Fair. Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ, Ofgem, Ofcom, DVSA, VCA, VOA, MHCLG, ONS).</span>
+  </div>
+ </div>
+</footer>
+<div id="consent" class="consent" hidden>
+ <p>Can we use analytics cookies to see which pages help people? They never see your postcode, answers or bill. No ads, and we never sell data. <a href="/privacy/">Details</a></p>
+ <div class="consent-b"><button type="button" data-consent="no" class="btn btn-ghost btn-sm">No thanks</button><button type="button" data-consent="yes" class="btn btn-sm">Accept</button></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js" defer></script>
+<script src="/static/js/main.js?v=20261230b" defer></script>
+<script src="/static/js/checkers2.js?v=20261230b" defer></script>
+</body>
+</html>

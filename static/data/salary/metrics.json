@@ -1,0 +1,1027 @@
+{
+ "region": {
+  "4 digit cells": {
+   "national figure only": {
+    "cells": 1409,
+    "median_err_pct": 5.7,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 5.8,
+     "North West": 5.2,
+     "Yorkshire and The Humber": 6.2,
+     "East Midlands": 6.0,
+     "West Midlands": 5.2,
+     "East": 3.5,
+     "London": 12.6,
+     "South East": 4.0,
+     "South West": 5.3,
+     "Wales": 6.0,
+     "Scotland": 5.4
+    },
+    "levels": null,
+    "hours": 0
+   },
+   "region overall": {
+    "cells": 1409,
+    "median_err_pct": 5.5,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 7.6,
+     "North West": 5.4,
+     "Yorkshire and The Humber": 5.2,
+     "East Midlands": 7.3,
+     "West Midlands": 4.4,
+     "East": 3.2,
+     "London": 14.5,
+     "South East": 4.2,
+     "South West": 4.4,
+     "Wales": 5.4,
+     "Scotland": 5.3
+    },
+    "levels": [],
+    "hours": 0
+   },
+   "region overall, minimum wage floor at 25 hours": {
+    "cells": 1409,
+    "median_err_pct": 5.1,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 6.1,
+     "North West": 4.8,
+     "Yorkshire and The Humber": 4.5,
+     "East Midlands": 6.4,
+     "West Midlands": 4.0,
+     "East": 3.3,
+     "London": 13.2,
+     "South East": 4.1,
+     "South West": 4.2,
+     "Wales": 3.9,
+     "Scotland": 5.3
+    },
+    "levels": [],
+    "hours": 25
+   },
+   "region overall, minimum wage floor at 30 hours": {
+    "cells": 1409,
+    "median_err_pct": 5.0,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 6.3,
+     "North West": 4.4,
+     "Yorkshire and The Humber": 4.4,
+     "East Midlands": 6.0,
+     "West Midlands": 4.0,
+     "East": 3.4,
+     "London": 12.9,
+     "South East": 4.1,
+     "South West": 4.1,
+     "Wales": 3.5,
+     "Scotland": 5.4
+    },
+    "levels": [],
+    "hours": 30
+   },
+   "region overall, minimum wage floor at 35 hours": {
+    "cells": 1409,
+    "median_err_pct": 4.9,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 6.4,
+     "North West": 4.5,
+     "Yorkshire and The Humber": 4.4,
+     "East Midlands": 5.9,
+     "West Midlands": 4.3,
+     "East": 3.4,
+     "London": 12.9,
+     "South East": 4.0,
+     "South West": 3.8,
+     "Wales": 3.6,
+     "Scotland": 5.4
+    },
+    "levels": [],
+    "hours": 35
+   },
+   "region overall, minimum wage floor at 37.5 hours": {
+    "cells": 1409,
+    "median_err_pct": 4.9,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 6.6,
+     "North West": 4.4,
+     "Yorkshire and The Humber": 4.5,
+     "East Midlands": 5.9,
+     "West Midlands": 4.4,
+     "East": 3.4,
+     "London": 13.4,
+     "South East": 4.2,
+     "South West": 3.8,
+     "Wales": 3.7,
+     "Scotland": 5.4
+    },
+    "levels": [],
+    "hours": 37.5
+   },
+   "region by 1 digit": {
+    "cells": 1409,
+    "median_err_pct": 4.4,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 4.4,
+     "North West": 4.9,
+     "Yorkshire and The Humber": 3.2,
+     "East Midlands": 4.8,
+     "West Midlands": 3.7,
+     "East": 4.0,
+     "London": 7.5,
+     "South East": 3.5,
+     "South West": 4.1,
+     "Wales": 4.4,
+     "Scotland": 5.3
+    },
+    "levels": [
+     1
+    ],
+    "hours": 0
+   },
+   "region by 1 digit, minimum wage floor at 25 hours": {
+    "cells": 1409,
+    "median_err_pct": 4.5,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 4.6,
+     "North West": 4.7,
+     "Yorkshire and The Humber": 3.4,
+     "East Midlands": 4.9,
+     "West Midlands": 3.8,
+     "East": 3.6,
+     "London": 7.4,
+     "South East": 3.4,
+     "South West": 4.0,
+     "Wales": 4.4,
+     "Scotland": 5.2
+    },
+    "levels": [
+     1
+    ],
+    "hours": 25
+   },
+   "region by 1 digit, minimum wage floor at 30 hours": {
+    "cells": 1409,
+    "median_err_pct": 4.4,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 4.4,
+     "North West": 4.6,
+     "Yorkshire and The Humber": 3.4,
+     "East Midlands": 4.9,
+     "West Midlands": 3.7,
+     "East": 3.7,
+     "London": 7.4,
+     "South East": 3.5,
+     "South West": 4.0,
+     "Wales": 4.3,
+     "Scotland": 5.2
+    },
+    "levels": [
+     1
+    ],
+    "hours": 30
+   },
+   "region by 1 digit, minimum wage floor at 35 hours": {
+    "cells": 1409,
+    "median_err_pct": 4.5,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 4.7,
+     "North West": 4.7,
+     "Yorkshire and The Humber": 3.5,
+     "East Midlands": 5.2,
+     "West Midlands": 3.8,
+     "East": 3.6,
+     "London": 7.4,
+     "South East": 3.5,
+     "South West": 4.1,
+     "Wales": 4.3,
+     "Scotland": 5.2
+    },
+    "levels": [
+     1
+    ],
+    "hours": 35
+   },
+   "region by 1 digit, minimum wage floor at 37.5 hours": {
+    "cells": 1409,
+    "median_err_pct": 4.6,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 5.4,
+     "North West": 4.7,
+     "Yorkshire and The Humber": 3.6,
+     "East Midlands": 5.3,
+     "West Midlands": 4.0,
+     "East": 3.6,
+     "London": 7.8,
+     "South East": 3.4,
+     "South West": 4.1,
+     "Wales": 4.4,
+     "Scotland": 5.1
+    },
+    "levels": [
+     1
+    ],
+    "hours": 37.5
+   },
+   "region by 2 digit": {
+    "cells": 1409,
+    "median_err_pct": 4.3,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 3.3,
+     "North West": 4.0,
+     "Yorkshire and The Humber": 3.8,
+     "East Midlands": 4.1,
+     "West Midlands": 4.3,
+     "East": 3.9,
+     "London": 5.5,
+     "South East": 4.1,
+     "South West": 4.7,
+     "Wales": 4.4,
+     "Scotland": 4.5
+    },
+    "levels": [
+     2,
+     1
+    ],
+    "hours": 0
+   },
+   "region by 2 digit, minimum wage floor at 25 hours": {
+    "cells": 1409,
+    "median_err_pct": 4.3,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 3.6,
+     "North West": 4.0,
+     "Yorkshire and The Humber": 3.9,
+     "East Midlands": 4.2,
+     "West Midlands": 4.1,
+     "East": 3.8,
+     "London": 5.6,
+     "South East": 4.2,
+     "South West": 4.5,
+     "Wales": 4.5,
+     "Scotland": 4.6
+    },
+    "levels": [
+     2,
+     1
+    ],
+    "hours": 25
+   },
+   "region by 2 digit, minimum wage floor at 30 hours": {
+    "cells": 1409,
+    "median_err_pct": 4.3,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 3.7,
+     "North West": 4.0,
+     "Yorkshire and The Humber": 3.8,
+     "East Midlands": 4.2,
+     "West Midlands": 4.3,
+     "East": 3.6,
+     "London": 5.7,
+     "South East": 4.1,
+     "South West": 4.4,
+     "Wales": 4.3,
+     "Scotland": 4.8
+    },
+    "levels": [
+     2,
+     1
+    ],
+    "hours": 30
+   },
+   "region by 2 digit, minimum wage floor at 35 hours": {
+    "cells": 1409,
+    "median_err_pct": 4.3,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 3.9,
+     "North West": 4.2,
+     "Yorkshire and The Humber": 4.0,
+     "East Midlands": 4.1,
+     "West Midlands": 4.3,
+     "East": 3.7,
+     "London": 5.9,
+     "South East": 4.0,
+     "South West": 4.5,
+     "Wales": 4.6,
+     "Scotland": 4.8
+    },
+    "levels": [
+     2,
+     1
+    ],
+    "hours": 35
+   },
+   "region by 2 digit, minimum wage floor at 37.5 hours": {
+    "cells": 1409,
+    "median_err_pct": 4.3,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 3.9,
+     "North West": 4.2,
+     "Yorkshire and The Humber": 4.0,
+     "East Midlands": 4.1,
+     "West Midlands": 4.2,
+     "East": 3.7,
+     "London": 6.1,
+     "South East": 4.0,
+     "South West": 4.5,
+     "Wales": 4.8,
+     "Scotland": 4.6
+    },
+    "levels": [
+     2,
+     1
+    ],
+    "hours": 37.5
+   },
+   "region by 3 digit": {
+    "cells": 1409,
+    "median_err_pct": 3.0,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 2.6,
+     "North West": 3.5,
+     "Yorkshire and The Humber": 2.7,
+     "East Midlands": 3.0,
+     "West Midlands": 2.7,
+     "East": 2.6,
+     "London": 3.4,
+     "South East": 3.1,
+     "South West": 3.1,
+     "Wales": 2.5,
+     "Scotland": 3.2
+    },
+    "levels": [
+     3,
+     2,
+     1
+    ],
+    "hours": 0
+   },
+   "region by 3 digit, minimum wage floor at 25 hours": {
+    "cells": 1409,
+    "median_err_pct": 2.9,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 2.6,
+     "North West": 3.4,
+     "Yorkshire and The Humber": 2.6,
+     "East Midlands": 2.8,
+     "West Midlands": 2.7,
+     "East": 2.7,
+     "London": 3.4,
+     "South East": 3.1,
+     "South West": 3.0,
+     "Wales": 2.6,
+     "Scotland": 2.9
+    },
+    "levels": [
+     3,
+     2,
+     1
+    ],
+    "hours": 25
+   },
+   "region by 3 digit, minimum wage floor at 30 hours": {
+    "cells": 1409,
+    "median_err_pct": 2.9,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 2.7,
+     "North West": 3.4,
+     "Yorkshire and The Humber": 2.7,
+     "East Midlands": 2.9,
+     "West Midlands": 2.6,
+     "East": 2.7,
+     "London": 3.4,
+     "South East": 3.1,
+     "South West": 3.0,
+     "Wales": 2.4,
+     "Scotland": 2.9
+    },
+    "levels": [
+     3,
+     2,
+     1
+    ],
+    "hours": 30
+   },
+   "region by 3 digit, minimum wage floor at 35 hours": {
+    "cells": 1409,
+    "median_err_pct": 2.9,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 2.4,
+     "North West": 3.4,
+     "Yorkshire and The Humber": 2.6,
+     "East Midlands": 2.8,
+     "West Midlands": 2.7,
+     "East": 2.7,
+     "London": 3.6,
+     "South East": 3.1,
+     "South West": 2.9,
+     "Wales": 2.5,
+     "Scotland": 2.8
+    },
+    "levels": [
+     3,
+     2,
+     1
+    ],
+    "hours": 35
+   },
+   "region by 3 digit, minimum wage floor at 37.5 hours": {
+    "cells": 1409,
+    "median_err_pct": 2.8,
+    "pct_err_pct": null,
+    "by": {
+     "North East": 2.4,
+     "North West": 3.4,
+     "Yorkshire and The Humber": 2.6,
+     "East Midlands": 2.5,
+     "West Midlands": 2.7,
+     "East": 2.7,
+     "London": 3.6,
+     "South East": 3.1,
+     "South West": 2.8,
+     "Wales": 2.5,
+     "Scotland": 2.7
+    },
+    "levels": [
+     3,
+     2,
+     1
+    ],
+    "hours": 37.5
+   }
+  },
+  "3 digit cells": {
+   "national figure only": {
+    "cells": 832,
+    "median_err_pct": 4.9,
+    "pct_err_pct": 4.2,
+    "by": {
+     "North East": 8.0,
+     "North West": 4.0,
+     "Yorkshire and The Humber": 5.0,
+     "East Midlands": 6.3,
+     "West Midlands": 4.8,
+     "East": 3.2,
+     "London": 13.0,
+     "South East": 3.2,
+     "South West": 4.2,
+     "Wales": 5.4,
+     "Scotland": 3.7,
+     "Northern Ireland": 7.1
+    },
+    "levels": null,
+    "hours": 0
+   },
+   "region overall": {
+    "cells": 832,
+    "median_err_pct": 4.6,
+    "pct_err_pct": 4.5,
+    "by": {
+     "North East": 5.8,
+     "North West": 3.4,
+     "Yorkshire and The Humber": 5.4,
+     "East Midlands": 5.9,
+     "West Midlands": 3.9,
+     "East": 3.5,
+     "London": 13.0,
+     "South East": 3.3,
+     "South West": 3.2,
+     "Wales": 5.9,
+     "Scotland": 4.3,
+     "Northern Ireland": 0.0
+    },
+    "levels": [],
+    "hours": 0
+   },
+   "region overall, minimum wage floor at 25 hours": {
+    "cells": 832,
+    "median_err_pct": 4.1,
+    "pct_err_pct": 3.5,
+    "by": {
+     "North East": 5.4,
+     "North West": 2.7,
+     "Yorkshire and The Humber": 4.5,
+     "East Midlands": 5.6,
+     "West Midlands": 3.0,
+     "East": 3.7,
+     "London": 12.5,
+     "South East": 3.4,
+     "South West": 2.8,
+     "Wales": 4.8,
+     "Scotland": 4.0,
+     "Northern Ireland": 0.0
+    },
+    "levels": [],
+    "hours": 25
+   },
+   "region overall, minimum wage floor at 30 hours": {
+    "cells": 832,
+    "median_err_pct": 4.1,
+    "pct_err_pct": 3.3,
+    "by": {
+     "North East": 5.8,
+     "North West": 2.6,
+     "Yorkshire and The Humber": 4.3,
+     "East Midlands": 5.3,
+     "West Midlands": 2.7,
+     "East": 3.6,
+     "London": 11.4,
+     "South East": 3.4,
+     "South West": 3.0,
+     "Wales": 4.5,
+     "Scotland": 3.9,
+     "Northern Ireland": 0.0
+    },
+    "levels": [],
+    "hours": 30
+   },
+   "region overall, minimum wage floor at 35 hours": {
+    "cells": 832,
+    "median_err_pct": 3.9,
+    "pct_err_pct": 3.2,
+    "by": {
+     "North East": 5.8,
+     "North West": 2.6,
+     "Yorkshire and The Humber": 4.1,
+     "East Midlands": 5.2,
+     "West Midlands": 2.8,
+     "East": 3.5,
+     "London": 11.5,
+     "South East": 3.4,
+     "South West": 2.9,
+     "Wales": 3.9,
+     "Scotland": 3.8,
+     "Northern Ireland": 0.0
+    },
+    "levels": [],
+    "hours": 35
+   },
+   "region overall, minimum wage floor at 37.5 hours": {
+    "cells": 832,
+    "median_err_pct": 3.9,
+    "pct_err_pct": 3.2,
+    "by": {
+     "North East": 5.3,
+     "North West": 2.8,
+     "Yorkshire and The Humber": 4.8,
+     "East Midlands": 5.2,
+     "West Midlands": 3.0,
+     "East": 3.4,
+     "London": 11.3,
+     "South East": 3.4,
+     "South West": 2.7,
+     "Wales": 4.1,
+     "Scotland": 3.8,
+     "Northern Ireland": 0.0
+    },
+    "levels": [],
+    "hours": 37.5
+   },
+   "region by 1 digit": {
+    "cells": 832,
+    "median_err_pct": 3.4,
+    "pct_err_pct": 3.4,
+    "by": {
+     "North East": 4.0,
+     "North West": 2.7,
+     "Yorkshire and The Humber": 3.9,
+     "East Midlands": 4.0,
+     "West Midlands": 3.0,
+     "East": 2.4,
+     "London": 5.1,
+     "South East": 3.0,
+     "South West": 2.4,
+     "Wales": 3.7,
+     "Scotland": 3.5,
+     "Northern Ireland": 0.0
+    },
+    "levels": [
+     1
+    ],
+    "hours": 0
+   },
+   "region by 1 digit, minimum wage floor at 25 hours": {
+    "cells": 832,
+    "median_err_pct": 3.3,
+    "pct_err_pct": 3.0,
+    "by": {
+     "North East": 4.1,
+     "North West": 2.5,
+     "Yorkshire and The Humber": 3.6,
+     "East Midlands": 3.7,
+     "West Midlands": 2.9,
+     "East": 2.4,
+     "London": 5.1,
+     "South East": 3.0,
+     "South West": 2.5,
+     "Wales": 3.8,
+     "Scotland": 3.6,
+     "Northern Ireland": 0.0
+    },
+    "levels": [
+     1
+    ],
+    "hours": 25
+   },
+   "region by 1 digit, minimum wage floor at 30 hours": {
+    "cells": 832,
+    "median_err_pct": 3.3,
+    "pct_err_pct": 2.9,
+    "by": {
+     "North East": 4.1,
+     "North West": 2.5,
+     "Yorkshire and The Humber": 3.6,
+     "East Midlands": 3.9,
+     "West Midlands": 2.8,
+     "East": 2.4,
+     "London": 5.4,
+     "South East": 2.9,
+     "South West": 2.5,
+     "Wales": 3.5,
+     "Scotland": 3.6,
+     "Northern Ireland": 0.0
+    },
+    "levels": [
+     1
+    ],
+    "hours": 30
+   },
+   "region by 1 digit, minimum wage floor at 35 hours": {
+    "cells": 832,
+    "median_err_pct": 3.3,
+    "pct_err_pct": 2.9,
+    "by": {
+     "North East": 4.1,
+     "North West": 2.4,
+     "Yorkshire and The Humber": 3.4,
+     "East Midlands": 3.9,
+     "West Midlands": 2.8,
+     "East": 2.6,
+     "London": 5.5,
+     "South East": 2.9,
+     "South West": 2.4,
+     "Wales": 3.6,
+     "Scotland": 3.7,
+     "Northern Ireland": 0.0
+    },
+    "levels": [
+     1
+    ],
+    "hours": 35
+   },
+   "region by 1 digit, minimum wage floor at 37.5 hours": {
+    "cells": 832,
+    "median_err_pct": 3.4,
+    "pct_err_pct": 3.0,
+    "by": {
+     "North East": 4.1,
+     "North West": 2.4,
+     "Yorkshire and The Humber": 3.5,
+     "East Midlands": 3.8,
+     "West Midlands": 2.8,
+     "East": 2.7,
+     "London": 6.1,
+     "South East": 2.9,
+     "South West": 2.4,
+     "Wales": 3.6,
+     "Scotland": 3.8,
+     "Northern Ireland": 0.0
+    },
+    "levels": [
+     1
+    ],
+    "hours": 37.5
+   },
+   "region by 2 digit": {
+    "cells": 832,
+    "median_err_pct": 2.7,
+    "pct_err_pct": 3.1,
+    "by": {
+     "North East": 2.6,
+     "North West": 2.1,
+     "Yorkshire and The Humber": 2.7,
+     "East Midlands": 2.5,
+     "West Midlands": 2.5,
+     "East": 2.2,
+     "London": 3.6,
+     "South East": 2.9,
+     "South West": 2.6,
+     "Wales": 2.7,
+     "Scotland": 3.1,
+     "Northern Ireland": 0.0
+    },
+    "levels": [
+     2,
+     1
+    ],
+    "hours": 0
+   },
+   "region by 2 digit, minimum wage floor at 25 hours": {
+    "cells": 832,
+    "median_err_pct": 2.7,
+    "pct_err_pct": 2.8,
+    "by": {
+     "North East": 2.8,
+     "North West": 2.2,
+     "Yorkshire and The Humber": 2.8,
+     "East Midlands": 2.5,
+     "West Midlands": 2.6,
+     "East": 2.2,
+     "London": 3.4,
+     "South East": 2.8,
+     "South West": 2.6,
+     "Wales": 2.6,
+     "Scotland": 3.3,
+     "Northern Ireland": 0.0
+    },
+    "levels": [
+     2,
+     1
+    ],
+    "hours": 25
+   },
+   "region by 2 digit, minimum wage floor at 30 hours": {
+    "cells": 832,
+    "median_err_pct": 2.7,
+    "pct_err_pct": 2.7,
+    "by": {
+     "North East": 2.7,
+     "North West": 2.1,
+     "Yorkshire and The Humber": 2.8,
+     "East Midlands": 2.7,
+     "West Midlands": 2.5,
+     "East": 2.4,
+     "London": 3.6,
+     "South East": 2.9,
+     "South West": 2.6,
+     "Wales": 2.7,
+     "Scotland": 3.3,
+     "Northern Ireland": 0.0
+    },
+    "levels": [
+     2,
+     1
+    ],
+    "hours": 30
+   },
+   "region by 2 digit, minimum wage floor at 35 hours": {
+    "cells": 832,
+    "median_err_pct": 2.7,
+    "pct_err_pct": 2.8,
+    "by": {
+     "North East": 2.6,
+     "North West": 1.9,
+     "Yorkshire and The Humber": 2.6,
+     "East Midlands": 2.8,
+     "West Midlands": 2.3,
+     "East": 2.3,
+     "London": 4.3,
+     "South East": 2.8,
+     "South West": 2.5,
+     "Wales": 2.7,
+     "Scotland": 3.4,
+     "Northern Ireland": 0.0
+    },
+    "levels": [
+     2,
+     1
+    ],
+    "hours": 35
+   },
+   "region by 2 digit, minimum wage floor at 37.5 hours": {
+    "cells": 832,
+    "median_err_pct": 2.7,
+    "pct_err_pct": 2.9,
+    "by": {
+     "North East": 2.5,
+     "North West": 1.9,
+     "Yorkshire and The Humber": 2.5,
+     "East Midlands": 2.9,
+     "West Midlands": 2.3,
+     "East": 2.5,
+     "London": 4.5,
+     "South East": 2.9,
+     "South West": 2.7,
+     "Wales": 2.7,
+     "Scotland": 3.3,
+     "Northern Ireland": 0.0
+    },
+    "levels": [
+     2,
+     1
+    ],
+    "hours": 37.5
+   }
+  }
+ },
+ "age": {
+  "no age adjustment": {
+   "cells": 150,
+   "median_err_pct": 5.5,
+   "pct_err_pct": 4.9,
+   "by": {
+    "18-21": 30.8,
+    "22-29": 10.7,
+    "30-39": 3.2,
+    "40-49": 5.4,
+    "50-59": 4.1,
+    "60+": 2.5
+   },
+   "levels": null,
+   "hours": 0
+  },
+  "age overall": {
+   "cells": 150,
+   "median_err_pct": 5.8,
+   "pct_err_pct": 6.0,
+   "by": {
+    "18-21": 23.9,
+    "22-29": 10.4,
+    "30-39": 2.4,
+    "40-49": 7.0,
+    "50-59": 3.3,
+    "60+": 5.7
+   },
+   "levels": [],
+   "hours": 0
+  },
+  "age overall, minimum wage floor at 25 hours": {
+   "cells": 150,
+   "median_err_pct": 4.9,
+   "pct_err_pct": 4.7,
+   "by": {
+    "18-21": 16.4,
+    "22-29": 8.0,
+    "30-39": 2.5,
+    "40-49": 5.5,
+    "50-59": 2.1,
+    "60+": 4.7
+   },
+   "levels": [],
+   "hours": 25
+  },
+  "age overall, minimum wage floor at 30 hours": {
+   "cells": 150,
+   "median_err_pct": 4.3,
+   "pct_err_pct": 4.2,
+   "by": {
+    "18-21": 12.9,
+    "22-29": 6.9,
+    "30-39": 2.6,
+    "40-49": 5.1,
+    "50-59": 1.8,
+    "60+": 4.2
+   },
+   "levels": [],
+   "hours": 30
+  },
+  "age overall, minimum wage floor at 35 hours": {
+   "cells": 150,
+   "median_err_pct": 4.0,
+   "pct_err_pct": 3.6,
+   "by": {
+    "18-21": 7.7,
+    "22-29": 5.1,
+    "30-39": 2.6,
+    "40-49": 4.4,
+    "50-59": 1.5,
+    "60+": 4.6
+   },
+   "levels": [],
+   "hours": 35
+  },
+  "age overall, minimum wage floor at 37.5 hours": {
+   "cells": 150,
+   "median_err_pct": 3.4,
+   "pct_err_pct": 3.7,
+   "by": {
+    "18-21": 5.2,
+    "22-29": 4.4,
+    "30-39": 2.8,
+    "40-49": 3.7,
+    "50-59": 1.5,
+    "60+": 4.2
+   },
+   "levels": [],
+   "hours": 37.5
+  },
+  "age by 1 digit": {
+   "cells": 150,
+   "median_err_pct": 1.9,
+   "pct_err_pct": 2.6,
+   "by": {
+    "18-21": 3.6,
+    "22-29": 3.1,
+    "30-39": 1.4,
+    "40-49": 1.1,
+    "50-59": 1.3,
+    "60+": 2.6
+   },
+   "levels": [
+    1
+   ],
+   "hours": 0
+  },
+  "age by 1 digit, minimum wage floor at 25 hours": {
+   "cells": 150,
+   "median_err_pct": 1.8,
+   "pct_err_pct": 2.3,
+   "by": {
+    "18-21": 3.3,
+    "22-29": 2.8,
+    "30-39": 1.4,
+    "40-49": 1.4,
+    "50-59": 1.2,
+    "60+": 2.7
+   },
+   "levels": [
+    1
+   ],
+   "hours": 25
+  },
+  "age by 1 digit, minimum wage floor at 30 hours": {
+   "cells": 150,
+   "median_err_pct": 1.7,
+   "pct_err_pct": 2.4,
+   "by": {
+    "18-21": 3.7,
+    "22-29": 2.5,
+    "30-39": 1.3,
+    "40-49": 1.3,
+    "50-59": 1.2,
+    "60+": 2.8
+   },
+   "levels": [
+    1
+   ],
+   "hours": 30
+  },
+  "age by 1 digit, minimum wage floor at 35 hours": {
+   "cells": 150,
+   "median_err_pct": 1.8,
+   "pct_err_pct": 2.5,
+   "by": {
+    "18-21": 3.6,
+    "22-29": 2.3,
+    "30-39": 1.3,
+    "40-49": 1.3,
+    "50-59": 1.4,
+    "60+": 2.8
+   },
+   "levels": [
+    1
+   ],
+   "hours": 35
+  },
+  "age by 1 digit, minimum wage floor at 37.5 hours": {
+   "cells": 150,
+   "median_err_pct": 1.7,
+   "pct_err_pct": 2.9,
+   "by": {
+    "18-21": 2.6,
+    "22-29": 2.4,
+    "30-39": 1.4,
+    "40-49": 1.5,
+    "50-59": 1.5,
+    "60+": 2.8
+   },
+   "levels": [
+    1
+   ],
+   "hours": 37.5
+  }
+ },
+ "picked": {
+  "region": "region by 3 digit, minimum wage floor at 37.5 hours",
+  "age": "age by 1 digit, minimum wage floor at 25 hours",
+  "region_err": 2.8,
+  "region_pct_err": null,
+  "region_base_err": 5.7,
+  "region_cells": 1409,
+  "age_err": 1.8,
+  "age_pct_err": 2.3,
+  "age_cells": 150,
+  "age_base_err": 5.5,
+  "age_base_pct_err": 4.9,
+  "age_young_err": 3.3,
+  "age_young_base_err": 30.8
+ },
+ "jobs": 362
+}
