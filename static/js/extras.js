@@ -133,6 +133,59 @@
     x.fillStyle = '#cfe9dc'; x.font = '600 38px ' + body; x.fillText('Checked against official UK data', 80, 1150);
     x.fillStyle = '#fff'; x.font = '400 46px ' + disp; x.fillText('Check yours free:', 80, 1222); x.fillStyle = '#ffcf5a'; x.fillText('payingfair.co.uk' + ck.path.replace(/\/$/, ''), 80, 1282);
   }
+  // ---------- share link ----------
+  // Each headline has its own small page (/s/salary/43/) so the chat shows the result. Slugs must match share_pages.py.
+  const inR = (n, lo, hi, pre = '') => n >= lo && n <= hi ? pre + n : null;
+  function slugOf(pre, t) {
+    t = t.replace(/’/g, "'"); let m;
+    const num = s => +s.replace(/,/g, '');
+    if (pre === 'sal') return /top 10%/.test(t) ? 'top-10' : /less than about 90%/.test(t) ? 'bottom-10' : (m = t.match(/more than about (\d+)% of/)) ? inR(+m[1], 1, 99) : null;
+    if (pre === 'rent') return (m = t.match(/asked for ([\d.]+)% more/)) ? inR(Math.round(+m[1]), 1, 60, 'rise-') : (m = t.match(/^You pay (\d+)% (more|less)/)) ? (m[2] === 'more' ? inR(+m[1], 1, 100, 'above-') : inR(+m[1], 1, 70, 'below-')) : /^Your rent is about average/.test(t) ? 'average' : null;
+    if (pre === 'ct') return (m = t.match(/^(\d+)% .* (lower|higher) band/)) ? inR(+m[1], 1, 100, m[2] + '-') : /is normal for/.test(t) ? 'normal' : null;
+    if (pre === 'mot') return (m = t.match(/^(\d+)%/)) ? inR(+m[1], 1, 100) : null;
+    if (pre === 'cc') return (m = t.match(/^About £([\d,]+) a year to run/)) ? inR(Math.round(num(m[1]) / 100) * 100, 200, 10000) : null;
+    if (pre === 'sol') return (m = t.match(/in about (\d+) years/)) ? inR(+m[1], 1, 40) : /struggle to pay back/.test(t) ? 'no' : null;
+    if (pre === 'bb') return (m = t.match(/^You pay £([\d.,]+) a month (more|less)/)) ? inR(Math.round(num(m[1])), 1, m[2] === 'more' ? 100 : 60, m[2] + '-') : /^You pay about what/.test(t) ? 'typical' : null;
+    if (pre === 'mob') return (m = t.match(/^You pay £([\d.,]+) a month more/)) ? inR(Math.round(num(m[1])), 1, 100, 'more-') : /pay less than the average/.test(t) ? 'less' : /about the average/.test(t) ? 'typical' : null;
+    if (pre === 'energy') return (m = t.match(/pay £([\d,]+) (more|less) than/)) ? inR(Math.max(50, Math.round(num(m[1]) / 50) * 50), 50, m[2] === 'more' ? 3000 : 2000, m[2] + '-') : /about the same as/.test(t) ? 'typical' : null;
+    return null;
+  }
+  window.PFslug = slugOf;
+  const linkOf = (pre, ck, title) => { const s = slugOf(pre, title); return { own: !!s, url: 'https://payingfair.co.uk' + (s ? `/s/${ck.key}/${s}/` : ck.path) }; };
+  const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.7-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.5-.8-2.5-1.4-3.5-3.1-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4z"/></svg>';
+  // fills [data-share] with the buttons; getImg gives the picture's blob, S.link / S.text are refreshed on every result
+  function shareButtons(box, ck, getImg) {
+    const S = {}, name = `paying-fair-${ck.key}.png`;
+    box.innerHTML = `<div class="share-btns"><a class="btn btn-wa" data-wa target="_blank" rel="noopener">${WA} WhatsApp</a><button class="btn" type="button" data-copy>Copy link</button><button class="btn btn-ghost" type="button" data-more>More apps</button><button class="btn btn-ghost" type="button" data-dl>Save picture</button></div><p class="small muted" data-note role="status"></p>`;
+    const ev = method => track('result_share', { checker: ck.key, method });
+    const save = async () => { const b = await getImg(); if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); };
+    const copy = $('[data-copy]', box), more = $('[data-more]', box), note = $('[data-note]', box);
+    let tm;
+    $('[data-wa]', box).addEventListener('click', () => ev('whatsapp'));
+    $('[data-dl]', box).addEventListener('click', () => { ev('download'); save(); });
+    copy.addEventListener('click', async () => {
+      ev('copy'); let ok = false;
+      try { await navigator.clipboard.writeText(S.link); ok = true; } catch (e) {
+        const i = document.createElement('textarea'); i.value = S.link; i.setAttribute('readonly', ''); i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy'); } catch (e2) {} i.remove();
+      }
+      copy.textContent = ok ? 'Copied' : 'Copy link'; note.textContent = ok ? 'Link copied. Paste it into any chat.' : S.link;
+      clearTimeout(tm); tm = setTimeout(() => { copy.textContent = 'Copy link'; note.textContent = S.note; }, ok ? 3000 : 15000);
+    });
+    if (!navigator.share) more.hidden = true;
+    // the link goes on its own, without the picture: some apps drop the link when both are sent
+    more.addEventListener('click', async () => { ev('share'); try { await navigator.share({ text: S.text, url: S.link }); } catch (e) { if (e && e.name !== 'AbortError') copy.click(); } });
+    return (link, text, own) => {
+      S.link = link; S.text = text; clearTimeout(tm); copy.textContent = 'Copy link';
+      S.note = note.textContent = own ? 'The link shows this headline, rounded, and nothing else you typed.' : 'The link opens this checker. It doesn\'t include your result.';
+      $('[data-wa]', box).href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + link);
+    };
+  }
+  function refresh(set, ck, pre, title) {
+    const l = linkOf(pre, ck, title);
+    set(l.url, l.own ? 'This is how I compare. Check yours free:' : `${NAMES[ck.key][1]} Check yours free:`, l.own);
+  }
+  const INTRO = '<h3>Share your result</h3><p class="muted">Send it to someone who\'d find it useful. They\'ll see your headline and can check their own.</p>';
+  const TIP = '<p class="small muted">Inside TikTok or Instagram? Press and hold the picture to save it.</p>';
   function sharePanel(R, ck, pre) {
     const pill = $(`#${pre}-pill`), title = $(`#${pre}-title`); if (!pill || !title) return;
     let card = $('.share-strip', R);
@@ -140,23 +193,28 @@
     if (/minimum wage/.test(title.textContent)) { if (card) card.hidden = true; return; }
     if (!card) {
       card = document.createElement('div'); card.className = 'card share-strip';
-      card.innerHTML = '<div><h3>Share your result</h3><p class="muted">A picture for your story or group chat. This is exactly what it shows, nothing else you typed.</p><div class="share-btns"><button class="btn" type="button" data-share>Share</button><button class="btn btn-ghost" type="button" data-dl>Download image</button></div><p class="small muted">Inside TikTok or Instagram? Press and hold the picture to save it.</p></div><img alt="" width="1080" height="1350">';
+      card.innerHTML = `<div>${INTRO}<div data-share></div>${TIP}</div><img alt="" width="1080" height="1350">`;
       const foot = $('.res-foot', R); foot ? foot.before(card) : $('.wrap', R).append(card);
-      const blob = () => Promise.resolve(card.pfBlob), name = `paying-fair-${ck.key}.png`;
-      const dl = async () => { const a = document.createElement('a'); a.href = URL.createObjectURL(await blob()); a.download = name; a.click(); };
-      $('[data-dl]', card).addEventListener('click', () => { track('result_share', { checker: ck.key, method: 'download' }); dl(); });
-      $('[data-share]', card).addEventListener('click', async () => {
-        if (!card.pfBlob) return;
-        track('result_share', { checker: ck.key, method: 'share' });
-        const f = new File([card.pfBlob], name, { type: 'image/png' }), d = { title: 'Paying Fair', text: 'Check yours free:', url: `https://payingfair.co.uk${ck.path}?utm_source=share&utm_medium=result` };
-        try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ ...d, files: [f] }); else if (navigator.share) await navigator.share(d); else dl(); } catch (e) { if (e && e.name !== 'AbortError') dl(); }
-      });
+      card.pfSet = shareButtons($('[data-share]', card), ck, () => card.pfBlob);
     }
-    card.hidden = false;
+    card.hidden = false; refresh(card.pfSet, ck, pre, title.textContent);
     const t = mine(title.textContent), c = document.createElement('canvas'), im = $('img', card); c.width = 1080; c.height = 1350; im.alt = `Share card: ${t}`; card.pfBlob = null;
     draw(c, ck, pill.textContent, t, pill.classList.contains('bad') ? 'bad' : pill.classList.contains('good') ? 'good' : 'mid')
       .then(() => new Promise(r => c.toBlob(r, 'image/png'))).then(b => { card.pfBlob = b; if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(b); });
   }
+  let eSet = null;
+  function energyShare(R, ck) {
+    const box = $('.share-card [data-share]', R), im = $('#share-img'); if (!box) return;
+    if (!eSet) eSet = shareButtons(box, ck, () => im.src ? fetch(im.src).then(r => r.blob()) : null);
+    refresh(eSet, ck, 'energy', $('#res-title').textContent);
+  }
+
+  // ---------- arrived from a shared link: keep what they were sent next to what they get (this tab only) ----------
+  let sent = null;
+  try { sent = JSON.parse(sessionStorage.getItem('pf_sent')); } catch (e) {}
+  if (sent && (typeof sent.t !== 'string' || sent.c !== location.pathname.split('/')[1])) sent = null;
+  const sentLine = (cls, label) => { const p = document.createElement('p'); p.className = cls; const b = document.createElement('b'); b.textContent = label; p.append(b, ' ' + sent.t); return p; };
+  if (sent) { const f = $('#wiz') || $('.ck2-form'); if (f) f.before(sentLine('sent-note', 'Shared with you:')); }
   function nextPanel(R, ck) {
     if ($('.next-strip', R)) return;
     const n = document.createElement('nav'); n.className = 'next-strip'; n.setAttribute('aria-label', 'Check something else');
@@ -167,8 +225,9 @@
   document.addEventListener('pf:result', e => {
     const id = e.detail.id, pre = id === 'result' ? 'energy' : id.replace('-result', ''), ck = CK[pre], R = document.getElementById(id); if (!ck || !R) return;
     // results finish filling in just after they're shown
-    setTimeout(() => { if (pre !== 'energy') sharePanel(R, ck, pre); nextPanel(R, ck); }, 60);
-    if (Date.now() - last > 1500) { last = Date.now(); track('checker_result', { checker: ck.key }); }
+    setTimeout(() => { if (pre !== 'energy') sharePanel(R, ck, pre); else energyShare(R, ck); nextPanel(R, ck);
+      const ld = $(pre === 'energy' ? '#res-lede' : `#${pre}-lede`); if (sent && ld && !$('.sent-line', R)) ld.after(sentLine('sent-line', 'The result you were sent:')); }, 60);
+    if (Date.now() - last > 1500) { last = Date.now(); track('checker_result', { checker: ck.key, from_share: sent ? 'yes' : 'no' }); }
   });
   const form = $('.ck2-form, #wiz');
   if (form) form.addEventListener('input', () => track('checker_start', { checker: location.pathname.split('/')[1] }), { once: true });

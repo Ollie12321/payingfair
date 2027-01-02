@@ -358,21 +358,10 @@
     x.fillStyle = '#cfe9dc'; x.font = '600 38px "Atkinson Hyperlegible", sans-serif';
     x.fillText(pct != null ? `More than ${Math.round(pct)}% of similar homes` : 'Real meter readings, 3.4 million homes', 80, 1130);
     x.fillStyle = '#fff'; x.font = '400 44px "Young Serif", serif'; x.fillText('Check yours free: payingfair.co.uk', 80, 1240);
-    c.toBlob(b => { cardBlob = b; const im = $('#share-img'); if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(b); }, 'image/png');
+    c.toBlob(b => { const im = $('#share-img'); if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(b); }, 'image/png');
   }
   function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
   function wrap(x, text, a, b, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, a, b); line = w; b += lh; } else line = t; } x.fillText(line, a, b); }
-  let cardBlob = null; const blob = () => Promise.resolve(cardBlob);
-  $('#dl-btn').addEventListener('click', async () => { window.PFtrack && PFtrack('result_share', { checker: 'energy', method: 'download' }); const b = await blob(), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'paying-fair-result.png'; a.click(); });
-  $('#share-btn').addEventListener('click', async () => {
-    const b = await blob(), f = new File([b], 'paying-fair-result.png', { type: 'image/png' });
-    const data = { title: 'Paying Fair', text: 'Are you paying more than homes like yours? Check free:', url: 'https://payingfair.co.uk/energy/?utm_source=share&utm_medium=result' };
-    window.PFtrack && PFtrack('result_share', { checker: 'energy' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ ...data, files: [f] }); } catch (e) {} }
-    else if (navigator.share) { try { await navigator.share(data); } catch (e) { if (e && e.name !== 'AbortError') $('#dl-btn').click(); } }
-    else $('#dl-btn').click();
-  });
-
   // ---------- prefill from URL ----------
   const qs = new URLSearchParams(location.search);
   if (qs.get('t') != null && /^[0-5]$/.test(qs.get('t'))) { S.type = +qs.get('t'); const r = $(`input[name=type][value="${S.type}"]`); if (r) r.checked = true; }

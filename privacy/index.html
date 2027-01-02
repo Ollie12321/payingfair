@@ -10,14 +10,14 @@
 <meta name="theme-color" content="#0f3d2e">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Paying Fair">
 <meta property="og:title" content="Privacy | Paying Fair"><meta property="og:description" content="Paying Fair&#x27;s privacy policy. The checker runs on your device and analytics cookies are only used if you say yes.">
-<meta property="og:url" content="https://payingfair.co.uk/privacy/"><meta property="og:image" content="https://payingfair.co.uk/static/img/og-site.png">
+<meta property="og:url" content="https://payingfair.co.uk/privacy/"><meta property="og:image" content="https://payingfair.co.uk/static/img/og-site.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/img/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=young-serif:400|atkinson-hyperlegible:400,700|ibm-plex-mono:400,500,600&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=20270102b">
+<link rel="stylesheet" href="/static/css/site.css?v=20270102c">
 
 <script>(function(){var u=new URL(location.href),p=u.searchParams.get('pc')||(u.hash.match(/^#pc=([A-Za-z0-9]{2,4})$/)||[])[1];if(p){window.PFpc=p;u.searchParams.delete('pc');if(u.hash.indexOf('#pc=')===0)u.hash='';history.replaceState(null,'',u.pathname+u.search+u.hash);}})();</script><script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -25,8 +25,10 @@ if(/(^|\.)payingfair\.co\.uk$/.test(location.hostname)){
 window.pfAnalytics=function(){
 if(window.pfGaOn)return;window.pfGaOn=true;
 gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-var u=new URL(location.href);u.searchParams.delete('pc');
-gtag('js',new Date());gtag('config','G-7HBTGFYKS0',{page_location:u.href,allow_google_signals:false,allow_ad_personalization_signals:false});
+var u=new URL(location.href),c={};u.searchParams.delete('pc');
+// a shared result's page is counted as /s/salary/ only: the result itself is never sent
+var m=u.pathname.match(/^[/]s[/]([a-z-]+)[/]/);if(m){u=new URL(u.origin+'/s/'+m[1]+'/?utm_source=share&utm_medium=link');c={page_title:'Shared result: '+m[1],page_referrer:''};}
+gtag('js',new Date());gtag('config','G-7HBTGFYKS0',{...c,page_location:u.href,allow_google_signals:false,allow_ad_personalization_signals:false});
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7HBTGFYKS0';document.head.appendChild(s);
 };
 if(localStorage.getItem('pf_consent')==='yes')window.pfAnalytics();
@@ -51,6 +53,8 @@ if(localStorage.getItem('pf_consent')==='yes')window.pfAnalytics();
 <section class="sec" style="padding-top:0"><div class="narrow prose"><p class="lede">The short version: the checker runs entirely in your browser. Your postcode, answers and bill are never sent to us.</p>
 <h2>What we collect</h2>
 <p>Nothing from the checker. Our host (GitHub Pages) may keep standard server logs, such as IP addresses, for security, under its own privacy policy. A few checkers download figures for just the first half of your postcode (for example the broadband checker's coverage file for BS1), so that file request shows up in those logs like any page view. Your full postcode, answers and bill stay on your device.</p>
+<h2>If you share a result</h2>
+<p>Share links are made only when you choose to use them. The link contains your headline result, rounded, such as "I pay 22% more rent than the average for homes like mine". It never contains your job, area, rent, pay or bill, or your name. Anyone with the link can see that headline, and our host's logs will show that the page was opened. When someone opens one, the headline is kept in their browser tab so they can compare, and goes when they close it.</p>
 <h2>Analytics cookies (only if you say yes)</h2>
 <p>We'd like to know which pages people find useful, so we ask before using Google Analytics. If you accept, it sets cookies and records things like the pages you visit, roughly where you are (town or region level), your device type and how you found us. It also counts when a checker is started, finished or shared, by name only (for example "rent"). It never receives your postcode, your answers, your bill or your result. Google signals and ad personalisation are switched off, and data is deleted after 14 months.</p>
 <p>Until you say yes, nothing loads from Google Analytics at all. If you say no, it stays that way. You can change your mind at any time: <button type="button" class="linkbtn" id="consent-reset">change my cookie choice</button>.</p>
@@ -91,7 +95,7 @@ if(localStorage.getItem('pf_consent')==='yes')window.pfAnalytics();
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js" defer></script>
-<script src="/static/js/main.js?v=20270102b" defer></script>
+<script src="/static/js/main.js?v=20270102c" defer></script>
 
 </body>
 </html>

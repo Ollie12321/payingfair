@@ -10,23 +10,25 @@
 <meta name="theme-color" content="#0f3d2e">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Paying Fair">
 <meta property="og:title" content="Purchasing managers and directors salary UK: average £59,192 (2026) | Paying Fair"><meta property="og:description" content="Purchasing managers and directors: median full-time pay £59,192 a year in April 2026 (provisional), middle half £43,778 to £81,398, by region and age.">
-<meta property="og:url" content="https://payingfair.co.uk/salary/purchasing-managers-and-directors/"><meta property="og:image" content="https://payingfair.co.uk/static/img/og-salary.png">
+<meta property="og:url" content="https://payingfair.co.uk/salary/purchasing-managers-and-directors/"><meta property="og:image" content="https://payingfair.co.uk/static/img/og-salary.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/img/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=young-serif:400|atkinson-hyperlegible:400,700|ibm-plex-mono:400,500,600&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=20270102b">
-<link rel="stylesheet" href="/static/css/checker.css?v=20270102b"><link rel="stylesheet" href="/static/css/checkers2.css?v=20270102b">
+<link rel="stylesheet" href="/static/css/site.css?v=20270102c">
+<link rel="stylesheet" href="/static/css/checker.css?v=20270102c"><link rel="stylesheet" href="/static/css/checkers2.css?v=20270102c">
 <script>(function(){var u=new URL(location.href),p=u.searchParams.get('pc')||(u.hash.match(/^#pc=([A-Za-z0-9]{2,4})$/)||[])[1];if(p){window.PFpc=p;u.searchParams.delete('pc');if(u.hash.indexOf('#pc=')===0)u.hash='';history.replaceState(null,'',u.pathname+u.search+u.hash);}})();</script><script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 if(/(^|\.)payingfair\.co\.uk$/.test(location.hostname)){
 window.pfAnalytics=function(){
 if(window.pfGaOn)return;window.pfGaOn=true;
 gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-var u=new URL(location.href);u.searchParams.delete('pc');
-gtag('js',new Date());gtag('config','G-7HBTGFYKS0',{page_location:u.href,allow_google_signals:false,allow_ad_personalization_signals:false});
+var u=new URL(location.href),c={};u.searchParams.delete('pc');
+// a shared result's page is counted as /s/salary/ only: the result itself is never sent
+var m=u.pathname.match(/^[/]s[/]([a-z-]+)[/]/);if(m){u=new URL(u.origin+'/s/'+m[1]+'/?utm_source=share&utm_medium=link');c={page_title:'Shared result: '+m[1],page_referrer:''};}
+gtag('js',new Date());gtag('config','G-7HBTGFYKS0',{...c,page_location:u.href,allow_google_signals:false,allow_ad_personalization_signals:false});
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7HBTGFYKS0';document.head.appendChild(s);
 };
 if(localStorage.getItem('pf_consent')==='yes')window.pfAnalytics();
@@ -87,7 +89,7 @@ if(localStorage.getItem('pf_consent')==='yes')window.pfAnalytics();
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js" defer></script>
-<script src="/static/js/main.js?v=20270102b" defer></script>
+<script src="/static/js/main.js?v=20270102c" defer></script>
 
 </body>
 </html>
