@@ -17,16 +17,19 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=young-serif:400|atkinson-hyperlegible:400,700|ibm-plex-mono:400,500,600&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=20261230b">
-<link rel="stylesheet" href="/static/css/checker.css?v=20261230b"><link rel="stylesheet" href="/static/css/checkers2.css?v=20261230b">
-<script>
+<link rel="stylesheet" href="/static/css/site.css?v=20270102b">
+<link rel="stylesheet" href="/static/css/checker.css?v=20270102b"><link rel="stylesheet" href="/static/css/checkers2.css?v=20270102b">
+<script>(function(){var u=new URL(location.href),p=u.searchParams.get('pc')||(u.hash.match(/^#pc=([A-Za-z0-9]{2,4})$/)||[])[1];if(p){window.PFpc=p;u.searchParams.delete('pc');if(u.hash.indexOf('#pc=')===0)u.hash='';history.replaceState(null,'',u.pathname+u.search+u.hash);}})();</script><script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 if(/(^|\.)payingfair\.co\.uk$/.test(location.hostname)){
-gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-if(localStorage.getItem('pf_consent')==='yes'){gtag('consent','update',{analytics_storage:'granted'});}
+window.pfAnalytics=function(){
+if(window.pfGaOn)return;window.pfGaOn=true;
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
 var u=new URL(location.href);u.searchParams.delete('pc');
 gtag('js',new Date());gtag('config','G-7HBTGFYKS0',{page_location:u.href,allow_google_signals:false,allow_ad_personalization_signals:false});
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7HBTGFYKS0';document.head.appendChild(s);
+};
+if(localStorage.getItem('pf_consent')==='yes')window.pfAnalytics();
 }
 </script>
 <script>document.documentElement.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced')</script>
@@ -58,9 +61,10 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
    <label>Make<select id="mot-make" required><option value="">Choose make</option><option value="ABARTH">Abarth</option><option value="ALFA ROMEO">Alfa Romeo</option><option value="AUDI">Audi</option><option value="BMW">BMW</option><option value="CHEVROLET">Chevrolet</option><option value="CITROEN">Citroen</option><option value="DACIA">Dacia</option><option value="DS">Ds</option><option value="FIAT">Fiat</option><option value="FORD">Ford</option><option value="HONDA">Honda</option><option value="HYUNDAI">Hyundai</option><option value="ISUZU">Isuzu</option><option value="JAGUAR">Jaguar</option><option value="JEEP">Jeep</option><option value="KIA">Kia</option><option value="LAND ROVER">Land Rover</option><option value="LEXUS">Lexus</option><option value="MAZDA">Mazda</option><option value="MERCEDES-BENZ">Mercedes-Benz</option><option value="MG">Mg</option><option value="MINI">Mini</option><option value="MITSUBISHI">Mitsubishi</option><option value="NISSAN">Nissan</option><option value="PEUGEOT">Peugeot</option><option value="PORSCHE">Porsche</option><option value="RENAULT">Renault</option><option value="SAAB">Saab</option><option value="SEAT">Seat</option><option value="SKODA">Skoda</option><option value="SMART (MCC)">Smart (Mcc)</option><option value="SUBARU">Subaru</option><option value="SUZUKI">Suzuki</option><option value="TESLA">Tesla</option><option value="TOYOTA">Toyota</option><option value="VAUXHALL">Vauxhall</option><option value="VOLKSWAGEN">Volkswagen</option><option value="VOLVO">Volvo</option></select></label>
    <label>Model<select id="mot-model" required disabled><option value="">Choose make first</option></select></label>
    <label>Fuel<select id="mot-fuel" disabled><option value="">Choose model first</option></select></label>
-   <label>First registered<select id="mot-year"><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option></select></label>
+   <label>First registered<select id="mot-year"><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option></select></label>
    <label>Mileage<span class="ck2-unit"><input id="mot-miles" type="number" inputmode="numeric" min="0" max="400000" step="1000" placeholder="e.g. 60000"><em>miles</em></span></label>
    <button class="btn btn-coral" type="submit">Check my car <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   <p class="field-msg" id="mot-msg" role="status"></p>
    <p class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Worked out on your device. No registration number needed.</p>
   </form>
   <aside class="ck2-side card">
@@ -74,14 +78,14 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
  <div class="wrap">
   <div class="ck2-res-head">
    <span class="verdict-pill" id="mot-pill">Your result</span>
-   <h2 id="mot-title">Cars like yours pass first time —</h2>
+   <h2 id="mot-title">Cars like yours pass first time</h2>
    <p class="lede" id="mot-lede"></p>
   </div>
   <div class="res-grid ck2-boxes">
-   <div class="res-box"><span class="k">Cars like yours</span><b id="mot-p">—</b><span class="s" id="mot-p-s">pass first time</span></div>
-   <div class="res-box"><span class="k">Any car this age</span><b id="mot-nat">—</b><span class="s">pass first time</span></div>
-   <div class="res-box"><span class="k">This model, all ages</span><b id="mot-avg">—</b><span class="s" id="mot-avg-s"></span></div>
-   <div class="res-box"><span class="k">Typical mileage at this age</span><b id="mot-typ">—</b><span class="s">for this model</span></div>
+   <div class="res-box"><span class="k">Cars like yours</span><b id="mot-p"></b><span class="s" id="mot-p-s">pass first time</span></div>
+   <div class="res-box"><span class="k">Any car this age</span><b id="mot-nat"></b><span class="s">pass first time</span></div>
+   <div class="res-box"><span class="k">This model, all ages</span><b id="mot-avg"></b><span class="s" id="mot-avg-s"></span></div>
+   <div class="res-box"><span class="k">Typical mileage at this age</span><b id="mot-typ"></b><span class="s">for this model</span></div>
   </div>
   <div class="res-cols">
    <div class="card"><h3>What fails on cars like yours</h3><p class="small muted" id="mot-areas-s"></p><div id="mot-areas" class="ck2-bars"></div></div>
@@ -92,7 +96,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 </section>
 <section class="sec paper-sec"><div class="wrap">
  <div class="sec-head"><span class="eyebrow">Browse</span><h2>MOT pass rates by make</h2></div>
- <div class="ck2-chips"><a href="/mot/abarth/">Abarth</a><a href="/mot/alfa-romeo/">Alfa Romeo</a><a href="/mot/audi/">Audi</a><a href="/mot/bmw/">BMW</a><a href="/mot/chevrolet/">Chevrolet</a><a href="/mot/citroen/">Citroen</a><a href="/mot/dacia/">Dacia</a><a href="/mot/ds/">Ds</a><a href="/mot/fiat/">Fiat</a><a href="/mot/ford/">Ford</a><a href="/mot/honda/">Honda</a><a href="/mot/hyundai/">Hyundai</a><a href="/mot/isuzu/">Isuzu</a><a href="/mot/jaguar/">Jaguar</a><a href="/mot/jeep/">Jeep</a><a href="/mot/kia/">Kia</a><a href="/mot/land-rover/">Land Rover</a><a href="/mot/lexus/">Lexus</a><a href="/mot/mazda/">Mazda</a><a href="/mot/mercedes-benz/">Mercedes-Benz</a><a href="/mot/mg/">Mg</a><a href="/mot/mini/">Mini</a><a href="/mot/mitsubishi/">Mitsubishi</a><a href="/mot/nissan/">Nissan</a><a href="/mot/peugeot/">Peugeot</a><a href="/mot/porsche/">Porsche</a><a href="/mot/renault/">Renault</a><a href="/mot/saab/">Saab</a><a href="/mot/seat/">Seat</a><a href="/mot/skoda/">Skoda</a><a href="/mot/smart-mcc/">Smart (Mcc)</a><a href="/mot/subaru/">Subaru</a><a href="/mot/suzuki/">Suzuki</a><a href="/mot/tesla/">Tesla</a><a href="/mot/toyota/">Toyota</a><a href="/mot/vauxhall/">Vauxhall</a><a href="/mot/volkswagen/">Volkswagen</a><a href="/mot/volvo/">Volvo</a></div>
+ <details class="browse"><summary>Show all 38</summary><div class="ck2-chips"><a href="/mot/abarth/">Abarth</a><a href="/mot/alfa-romeo/">Alfa Romeo</a><a href="/mot/audi/">Audi</a><a href="/mot/bmw/">BMW</a><a href="/mot/chevrolet/">Chevrolet</a><a href="/mot/citroen/">Citroen</a><a href="/mot/dacia/">Dacia</a><a href="/mot/ds/">Ds</a><a href="/mot/fiat/">Fiat</a><a href="/mot/ford/">Ford</a><a href="/mot/honda/">Honda</a><a href="/mot/hyundai/">Hyundai</a><a href="/mot/isuzu/">Isuzu</a><a href="/mot/jaguar/">Jaguar</a><a href="/mot/jeep/">Jeep</a><a href="/mot/kia/">Kia</a><a href="/mot/land-rover/">Land Rover</a><a href="/mot/lexus/">Lexus</a><a href="/mot/mazda/">Mazda</a><a href="/mot/mercedes-benz/">Mercedes-Benz</a><a href="/mot/mg/">Mg</a><a href="/mot/mini/">Mini</a><a href="/mot/mitsubishi/">Mitsubishi</a><a href="/mot/nissan/">Nissan</a><a href="/mot/peugeot/">Peugeot</a><a href="/mot/porsche/">Porsche</a><a href="/mot/renault/">Renault</a><a href="/mot/saab/">Saab</a><a href="/mot/seat/">Seat</a><a href="/mot/skoda/">Skoda</a><a href="/mot/smart-mcc/">Smart (Mcc)</a><a href="/mot/subaru/">Subaru</a><a href="/mot/suzuki/">Suzuki</a><a href="/mot/tesla/">Tesla</a><a href="/mot/toyota/">Toyota</a><a href="/mot/vauxhall/">Vauxhall</a><a href="/mot/volkswagen/">Volkswagen</a><a href="/mot/volvo/">Volvo</a></div></details>
 </div></section>
 </main>
 <footer class="ftr">
@@ -108,12 +112,12 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
    <div><h4>About</h4><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/how-we-make-money/">How we make money</a></li><li><a href="/about/">About us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:hello@payingfair.co.uk">hello@payingfair.co.uk</a></li></ul></div>
   </div>
   <div class="ftr-bottom">
-   <span>© 2026 Paying Fair. Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ, Ofgem, Ofcom, DVSA, VCA, VOA, MHCLG, ONS).</span>
+   <span>© 2027 Paying Fair. Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ, Ofgem, Ofcom, DVSA, VCA, VOA, MHCLG, ONS).</span>
   </div>
  </div>
 </footer>
 <div id="consent" class="consent" hidden>
- <p>Can we use analytics cookies to see which pages help people? They never see your postcode, answers or bill. No ads, and we never sell data. <a href="/privacy/">Details</a></p>
+ <p>Can we use analytics cookies to see which pages help? They never see what you type. <a href="/privacy/">Details</a></p>
  <div class="consent-b"><button type="button" data-consent="no" class="btn btn-ghost btn-sm">No thanks</button><button type="button" data-consent="yes" class="btn btn-sm">Accept</button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
@@ -123,7 +127,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js" defer></script>
-<script src="/static/js/main.js?v=20261230b" defer></script>
-<script src="/static/js/checkers2.js?v=20261230b" defer></script>
+<script src="/static/js/main.js?v=20270102b" defer></script>
+<script src="/static/js/extras.js?v=20270102b" defer></script><script src="/static/js/checkers2.js?v=20270102b" defer></script>
 </body>
 </html>

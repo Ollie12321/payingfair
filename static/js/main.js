@@ -89,9 +89,23 @@
     if (!b) return;
     const v = b.getAttribute('data-consent');
     localStorage.setItem('pf_consent', v);
-    if (window.gtag) gtag('consent', 'update', { analytics_storage: v === 'yes' ? 'granted' : 'denied' });
+    if (v === 'yes') { if (window.pfAnalytics) window.pfAnalytics(); if (window.pfGaOn) gtag('consent', 'update', { analytics_storage: 'granted' }); }
+    else {
+      if (window.pfGaOn) gtag('consent', 'update', { analytics_storage: 'denied' });
+      document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(c => c.startsWith('_ga')).forEach(c => { ['', ';domain=' + location.hostname, ';domain=.payingfair.co.uk'].forEach(d => { document.cookie = c + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d; }); });
+    }
     box.hidden = true;
   });
   const reset = document.getElementById('consent-reset');
   if (reset) reset.addEventListener('click', () => { localStorage.removeItem('pf_consent'); box.hidden = false; });
+})();
+
+/* Home page postcode box: send only the first half, and only in the #fragment, which never reaches a server */
+(() => {
+  const f = document.querySelector('.pc-form'); if (!f) return;
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const s = f.pc.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), o = s.length >= 5 && /\d[A-Z]{2}$/.test(s) ? s.slice(0, -3) : s.slice(0, 4);
+    location.href = '/energy/' + (o.length >= 2 ? '#pc=' + o : '');
+  });
 })();

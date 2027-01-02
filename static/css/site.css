@@ -378,7 +378,7 @@ abbr[data-tip] { text-decoration: underline dotted 1.5px; text-underline-offset:
 .consent a { color: var(--forest-2); }
 .consent-b { display: flex; gap: 8px; flex-shrink: 0; }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--forest-2); text-decoration: underline; cursor: pointer; }
-@media (max-width: 600px) { .consent { flex-direction: column; align-items: stretch; } .consent-b .btn { flex: 1; } }
+@media (max-width: 600px) { .consent { left: 10px; right: 10px; bottom: 10px; padding: 12px 14px; flex-direction: column; align-items: stretch; gap: 10px; } .consent p { font-size: .86rem; } .consent-b .btn { flex: 1; padding-block: 9px; } }
 @media (max-width: 560px) {
   .tbl th, .tbl td { padding: 12px 12px; }
   .tbl th:first-child, .tbl td:first-child { white-space: normal; min-width: 9em; }
@@ -387,3 +387,4 @@ abbr[data-tip] { text-decoration: underline dotted 1.5px; text-underline-offset:
 .hero-more span { flex-basis: 100%; font: 600 .74rem/1 var(--mono, monospace); letter-spacing: .08em; text-transform: uppercase; opacity: .75; margin-bottom: 2px; }
 .hero-more a { padding: 5px 11px; border-radius: 99px; background: rgba(12,48,36,.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(184,242,201,.35); color: inherit; text-decoration: none; font-weight: 700; font-size: .84rem; }
 .hero-more a:hover { background: rgba(20,80,58,.95); }
+@media (max-width: 389px) { .hero h1 { font-size: 2.35rem; } .pc-form input { font-size: 1rem; } }

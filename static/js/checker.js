@@ -10,6 +10,9 @@
   const FLOOR = ['Up to 50 m²', '51 to 100 m²', '101 to 150 m²', '151 to 200 m²', 'Over 200 m²'];
   const EPC = ['EPC A or B', 'EPC C', 'EPC D', 'EPC E', 'EPC F or G', 'EPC not sure'];
   const STEPS = ['pc', 'type', 'age', 'floor', 'gas', 'epc', 'ctax', 'bill'];
+  const CAP_UP = 2166 / 1723; // Ofgem typical bill, January 2027 against October 2026
+  // NEED 2024 table A13/A14 medians (kWh) by number of adults, all homes
+  const ADULTS = { 1: [1950, 8480], 2: [2810, 10540], 3: [3240, 11500], 4: [3690, 12660], 5: [4070, 14400] };
   const GB = { elec: 32.69, gas: 10.96 };
   const S = { step: 0, pc: null, dno: null, ons: null, type: null, age: null, floor: null, gas: null, epc: null, ctax: null };
   let POST = null, RATES = null, GRID = null, gridFor = null;
@@ -112,6 +115,7 @@
   wiz.addEventListener('click', e => {
     const t = e.target; if (t.tagName !== 'INPUT' || t.type !== 'radio') return;
     S[t.name] = +t.value;
+    if (t.name === 'when') { $('#when-msg').textContent = ''; return; }
     live();
     setTimeout(() => { if (STEPS[S.step] === t.name) show(skip(S.step + 1, 1)); }, 260);
   });
@@ -167,7 +171,10 @@
         if (ke > 0) { you = (ke * p.r.elec_unit_p + kg * p.r.gas_unit_p) / 100 + p.standing; mode = 'kwh'; S.ke = ke; S.kg = kg; }
       } else {
         const dd = +$('#w-dd').value || 0;
-        if (dd > 0) { you = dd * 12; mode = 'dd'; }
+        if (dd > 0) {
+          if (!S.when) { const m = $('#when-msg'); m.textContent = 'Tell us if that includes January\u2019s price rise, so the comparison is fair.'; m.classList.add('err'); $('#w-when').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+          S.dd = dd; you = dd * 12 * (S.when === 1 ? CAP_UP : 1); mode = 'dd';
+        }
       }
       if (!you) { const i = kwhMode ? $('#w-ke') : $('#w-dd'); i.focus(); i.closest('.money, label').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
     }
@@ -186,13 +193,16 @@
       title.textContent = `Homes like yours pay about ${gbp(med)} a year`;
       lede.textContent = `That's the typical bill for a ${TYPE[S.type].toLowerCase()} like yours in ${region}, at January 2027 prices. The middle half pay between ${gbp(q[1])} and ${gbp(q[3])}. Add your bill to see where you stand.`;
     } else {
-      const what = mode === 'kwh' ? 'Your usage costs' : 'You pay';
+      const before = mode === 'dd' && S.when === 1, fixed = mode === 'dd' && S.when === 3;
+      const pays = before ? 'You\u2019re set to pay' : 'You pay';
+      const what = mode === 'kwh' ? 'At January\u2019s prices, your usage costs' : 'You pay';
       pill.textContent = verdict === 'more' ? 'Paying more' : verdict === 'less' ? 'Paying less' : 'Paying fair';
-      title.textContent = verdict === 'more' ? `You pay ${gbp(Math.abs(diff))} more than homes like yours`
-        : verdict === 'less' ? `You pay ${gbp(Math.abs(diff))} less than homes like yours`
-        : `You pay about the same as homes like yours`;
-      lede.textContent = `${what} about ${gbp(you)} a year. Homes like yours in ${region} typically pay ${gbp(med)}. That's more than ${Math.round(pct)}% of them${verdict === 'more' ? '.' : verdict === 'less' ? '. Nice work.' : ', right in the normal range.'}`;
+      title.textContent = verdict === 'more' ? `${pays} ${gbp(Math.abs(diff))} more than homes like yours`
+        : verdict === 'less' ? `${pays} ${gbp(Math.abs(diff))} less than homes like yours`
+        : `${pays} about the same as homes like yours`;
+      lede.textContent = (before ? `£${S.dd} a month hasn\u2019t caught up with January\u2019s 26% rise. Once it does, expect roughly ${gbp(you / 12)} a month, or ${gbp(you)} a year.` : `${what} about ${gbp(you)} a year${fixed ? ' on your fixed deal' : ''}.`) + ` Homes like yours in ${region} typically pay ${gbp(med)}. That's more than ${Math.round(pct)}% of them${verdict === 'more' ? '.' : verdict === 'less' ? '. Nice work.' : ', right in the normal range.'}`;
     }
+    people(you, p);
     $('#r-med').textContent = gbp(med); $('#r-med-s').textContent = `a year for a home like yours in ${region}`;
     $('#r-iqr').textContent = `${gbp(q[1])} to ${gbp(q[3])}`;
     $('#r-elec').textContent = kwh(p.elec).toLocaleString('en-GB') + ' kWh'; $('#r-elec-s').textContent = S.ke ? `you: ${S.ke.toLocaleString('en-GB')} kWh` : 'electricity a year';
@@ -208,7 +218,8 @@
     street(q, you, verdict);
     $('#street-axis').innerHTML = `<span>${gbp(atPct(1, q))}</span><span>Typical ${gbp(med)}</span><span>${gbp(atPct(99, q))}</span>`;
     drawShare(verdict, you, med, diff, pct);
-    (window.__lenis ? window.__lenis.scrollTo(R, { offset: -80, duration: 1.2 }) : R.scrollIntoView({ behavior: 'smooth' }));
+    document.dispatchEvent(new CustomEvent('pf:result', { detail: { id: 'result' } }));
+    requestAnimationFrame(() => { if (window.__lenis) { window.__lenis.resize(); window.__lenis.scrollTo(R, { offset: -64, duration: 1 }); } else R.scrollIntoView({ behavior: 'smooth' }); });
     const G = window.gsap;
     if (G && !reduced) {
       G.fromTo('.res-head > *, .res-receipt', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .8, stagger: .1, ease: 'power3.out', delay: .3 });
@@ -217,17 +228,28 @@
     if (verdict === 'less' && window.confetti && !reduced) setTimeout(() => confetti({ particleCount: 140, spread: 80, origin: { y: .35 }, colors: ['#b8f2c9', '#ffcf5a', '#18b06b', '#ffffff'] }), 1300);
   }
 
+  // official usage by number of adults, shown next to the result (NEED has no table that also splits by home size, so it never changes the verdict)
+  function people(you, p) {
+    const box = $('#res-people'), n = +$('#w-adults').value;
+    box.hidden = !n; if (!n) return;
+    const [e, g] = ADULTS[n], who = n === 1 ? 'one adult' : n === 5 ? 'five or more adults' : `${['', '', 'two', 'three', 'four'][n]} adults`;
+    const hi = n >= 3, lo = n === 1;
+    box.innerHTML = `<h3>How many of you live there matters</h3><p>Across England and Wales, homes with ${who} typically use ${e.toLocaleString('en-GB')} kWh of electricity${S.gas ? ` and ${g.toLocaleString('en-GB')} kWh of gas` : ''} a year, against 2,540${S.gas ? ' and 10,010' : ''} for all homes. ${hi ? 'So being a bit above homes like yours can be normal for you.' : lo ? 'So living alone, you\u2019d expect to come in below homes like yours. If you don\u2019t, it\u2019s worth a closer look.' : 'So you\u2019re close to the usual household size.'}</p><p class="small muted">DESNZ, NEED 2026 (2024 readings). Bigger households also tend to live in bigger homes, so we show this as context and don\u2019t change your result with it.</p>`;
+  }
+
   function todos(verdict, mode, diff, pct, pay) {
     const t = [];
+    if (mode === 'dd' && S.when === 1) t.push(['Expect your Direct Debit to go up', `Your supplier must tell you before it changes. A current meter reading helps keep the new amount right.`, `Roughly ${gbp(S.dd * (CAP_UP - 1))} a month more, if your usage stays the same`]);
     if (verdict === 'more' && mode === 'dd') t.push(['Check your Direct Debit isn\u2019t set too high', 'Monthly payments are your supplier\u2019s estimate, not your real usage. Send a meter reading, then ask them to review your payment. If you\u2019re well in credit, you can ask for money back.', `Could free up around ${gbp(Math.abs(diff) / 12)} a month`]);
     if (verdict === 'more' && mode === 'kwh') t.push(['You use more than most homes like yours', 'The biggest wins are usually heating: turn your combi boiler\u2019s flow temperature down to about 60°C, use a timer, and draught-proof doors and windows.', `Matching a typical home like yours would cost about ${gbp(Math.abs(diff))} a year less`]);
-    if (S.epc != null && S.epc >= 2 && S.epc <= 4) t.push(['See if you qualify for free insulation', 'Homes with an EPC of D or below may qualify for the government\u2019s Great British Insulation Scheme, depending on council tax band and income. <a href="https://www.gov.uk/apply-great-british-insulation-scheme" target="_blank" rel="noopener">Check on GOV.UK</a>.', '']);
-    t.push(['Compare tariffs before you\u2019re stuck', 'Prices rise 26% on 1 January. If you\u2019re on a standard variable tariff, compare fixed deals on an Ofgem-accredited comparison site, and check exit fees before you switch.', '']);
+    if (S.epc != null && S.epc >= 2 && S.epc <= 4) t.push(['See what help you can get with insulation', 'The Great British Insulation Scheme has closed to new applications, though some suppliers may still take them. GOV.UK lists the energy grants that are open now. <a href="https://www.gov.uk/government/collections/find-energy-grants-for-you-home-help-to-heat" target="_blank" rel="noopener">Check on GOV.UK</a>.', '']);
+    if (mode === 'dd' && S.when === 3) t.push(['Note when your fixed deal ends', 'After that you usually move to your supplier\u2019s standard variable rate, which is now at January\u2019s higher prices. Start comparing a few weeks before.', '']);
+    else t.push(['Compare tariffs before you\u2019re stuck', 'Prices rose 26% on 1 January. If you\u2019re on a standard variable tariff, compare fixed deals on an Ofgem-accredited comparison site, and check exit fees before you switch.', '']);
     if (pay === 'standard_credit') t.push(['Switch to Direct Debit', 'Paying on receipt of bill costs more than Direct Debit under the cap. Switching how you pay is usually free and quick.', '']);
     if (pay === 'prepayment') t.push(['Check the Warm Home Discount', 'If you get certain benefits you may get £150 off your bill each winter, often automatically. <a href="https://www.gov.uk/the-warm-home-discount-scheme" target="_blank" rel="noopener">Check on GOV.UK</a>.', '']);
     if (verdict === 'less') t.unshift(['Keep doing what you\u2019re doing', 'You\u2019re cheaper to run than most homes like yours. Keep sending meter readings so your Direct Debit stays accurate.', '']);
     if (verdict === 'none') t.unshift(['Add your bill to get a verdict', 'Find your monthly Direct Debit, or your yearly kWh in your supplier\u2019s app, and run the check again.', '']);
-    return t.slice(0, 4);
+    return t.slice(0, 5);
   }
 
   // ---------- the street of 100 homes ----------
@@ -265,22 +287,22 @@
   function receipt(p, you, verdict, mode, region) {
     const r = p.r, e = kwh(p.elec), g = S.gas ? kwh(p.gas) : 0;
     const ec = e * r.elec_unit_p / 100, gc = g * r.gas_unit_p / 100, sc = p.standing;
-    const short = { 0: 'Detached', 1: 'Semi', 2: 'End terrace', 3: 'Mid terrace', 4: 'Bungalow', 5: 'Flat' }[S.type] || 'Home';
+    const short = { 0: 'Detached', 1: 'Semi', 2: 'Mid terrace', 3: 'End terrace', 4: 'Bungalow', 5: 'Flat' }[S.type] || 'Home';
     const scale = Math.max(0, p.q[2] - sc) / Math.max(1, ec + gc); // unit costs scaled so lines add to the model's median
     const L = (a, b, cls = '') => `<div class="rc-line ${cls}"><span>${a}</span><span>${b}</span></div>`;
     $('#res-receipt').innerHTML = `<div class="rc-head"><b>Homes like yours</b>Energy, per year</div>
       <p class="rc-meta">${short} · ${region} · Jan 2027</p><hr class="rc-hr">
-      ${L(`Electricity ${e.toLocaleString('en-GB')} kWh <small>@ ${r.elec_unit_p.toFixed(2)}p</small>`, gbp(ec * scale))}
-      ${S.gas ? L(`Gas ${g.toLocaleString('en-GB')} kWh <small>@ ${r.gas_unit_p.toFixed(2)}p</small>`, gbp(gc * scale)) : L('Gas', 'none', 'dim')}
+      ${L('Electricity used', gbp(ec * scale))}
+      ${S.gas ? L('Gas used', gbp(gc * scale)) : L('Gas', 'none', 'dim')}
       ${L(`Standing charges <small>365 days</small>`, gbp(sc))}<hr class="rc-hr">
       <div class="rc-total"><span>TYPICAL</span><span>${gbp(p.q[2])}</span></div>
       ${L('Middle half', `${gbp(p.q[1])} to ${gbp(p.q[3])}`, 'dim')}
-      <div class="rc-you ${verdict}"><span>YOU</span><b>${you != null ? gbp(you) : '£????'}</b></div>
+      <div class="rc-you ${verdict}"><span>${mode === 'dd' && S.when === 1 ? 'YOU, FROM JAN' : 'YOU'}</span><b>${you != null ? gbp(you) : '£????'}</b></div>
       <div class="rc-bar"></div><div class="rc-foot">PAYINGFAIR.CO.UK</div>`;
     const st = $('#res-stamp');
     if (verdict === 'none') { st.classList.remove('on'); st.innerHTML = ''; return; }
     const col = verdict === 'more' ? '#d9381e' : verdict === 'less' ? '#17854a' : '#1f4fa3';
-    const big = verdict === 'more' ? 'OVERPAYING' : verdict === 'less' ? 'PAYING LESS' : 'PAYING FAIR';
+    const big = verdict === 'more' ? 'PAYING MORE' : verdict === 'less' ? 'PAYING LESS' : 'PAYING FAIR';
     const small = verdict === 'fair' ? 'BANG ON AVERAGE' : `${gbp(Math.abs(you - p.q[2]))} A YEAR`;
     st.innerHTML = `<svg viewBox="0 0 260 120"><rect x="5" y="5" width="250" height="110" rx="14" fill="none" stroke="${col}" stroke-width="6"/><rect x="15" y="15" width="230" height="90" rx="8" fill="none" stroke="${col}" stroke-width="2"/>
       <text x="130" y="66" text-anchor="middle" font-family="'Young Serif',serif" font-size="${big.length > 10 ? 27 : big.length > 9 ? 28 : 32}" fill="${col}" letter-spacing=".5"${big.length > 9 ? ' textLength="214" lengthAdjust="spacingAndGlyphs"' : ''}>${big}</text>
@@ -336,24 +358,26 @@
     x.fillStyle = '#cfe9dc'; x.font = '600 38px "Atkinson Hyperlegible", sans-serif';
     x.fillText(pct != null ? `More than ${Math.round(pct)}% of similar homes` : 'Real meter readings, 3.4 million homes', 80, 1130);
     x.fillStyle = '#fff'; x.font = '400 44px "Young Serif", serif'; x.fillText('Check yours free: payingfair.co.uk', 80, 1240);
+    c.toBlob(b => { cardBlob = b; const im = $('#share-img'); if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(b); }, 'image/png');
   }
   function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
   function wrap(x, text, a, b, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, a, b); line = w; b += lh; } else line = t; } x.fillText(line, a, b); }
-  const blob = () => new Promise(r => $('#share-canvas').toBlob(r, 'image/png'));
-  $('#dl-btn').addEventListener('click', async () => { const b = await blob(), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'paying-fair-result.png'; a.click(); });
+  let cardBlob = null; const blob = () => Promise.resolve(cardBlob);
+  $('#dl-btn').addEventListener('click', async () => { window.PFtrack && PFtrack('result_share', { checker: 'energy', method: 'download' }); const b = await blob(), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'paying-fair-result.png'; a.click(); });
   $('#share-btn').addEventListener('click', async () => {
     const b = await blob(), f = new File([b], 'paying-fair-result.png', { type: 'image/png' });
-    const data = { title: 'Paying Fair', text: 'Are you paying more than homes like yours? Check free:', url: 'https://payingfair.co.uk/energy/' };
+    const data = { title: 'Paying Fair', text: 'Are you paying more than homes like yours? Check free:', url: 'https://payingfair.co.uk/energy/?utm_source=share&utm_medium=result' };
+    window.PFtrack && PFtrack('result_share', { checker: 'energy' });
     if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ ...data, files: [f] }); } catch (e) {} }
-    else if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
+    else if (navigator.share) { try { await navigator.share(data); } catch (e) { if (e && e.name !== 'AbortError') $('#dl-btn').click(); } }
     else $('#dl-btn').click();
   });
 
   // ---------- prefill from URL ----------
   const qs = new URLSearchParams(location.search);
   if (qs.get('t') != null && /^[0-5]$/.test(qs.get('t'))) { S.type = +qs.get('t'); const r = $(`input[name=type][value="${S.type}"]`); if (r) r.checked = true; }
-  if (qs.get('pc')) {
-    $('#w-pc').value = qs.get('pc');
+  if (window.PFpc) {
+    $('#w-pc').value = window.PFpc;
     checkPc().then(ok => { if (ok) setTimeout(() => show(S.type != null ? 2 : 1), 500); });
   } else ready.then(() => $('#w-pc').focus({ preventScroll: true }));
   show(0);

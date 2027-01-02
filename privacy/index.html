@@ -17,16 +17,19 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=young-serif:400|atkinson-hyperlegible:400,700|ibm-plex-mono:400,500,600&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=20261230b">
+<link rel="stylesheet" href="/static/css/site.css?v=20270102b">
 
-<script>
+<script>(function(){var u=new URL(location.href),p=u.searchParams.get('pc')||(u.hash.match(/^#pc=([A-Za-z0-9]{2,4})$/)||[])[1];if(p){window.PFpc=p;u.searchParams.delete('pc');if(u.hash.indexOf('#pc=')===0)u.hash='';history.replaceState(null,'',u.pathname+u.search+u.hash);}})();</script><script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 if(/(^|\.)payingfair\.co\.uk$/.test(location.hostname)){
-gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-if(localStorage.getItem('pf_consent')==='yes'){gtag('consent','update',{analytics_storage:'granted'});}
+window.pfAnalytics=function(){
+if(window.pfGaOn)return;window.pfGaOn=true;
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
 var u=new URL(location.href);u.searchParams.delete('pc');
 gtag('js',new Date());gtag('config','G-7HBTGFYKS0',{page_location:u.href,allow_google_signals:false,allow_ad_personalization_signals:false});
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7HBTGFYKS0';document.head.appendChild(s);
+};
+if(localStorage.getItem('pf_consent')==='yes')window.pfAnalytics();
 }
 </script>
 <script>document.documentElement.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced')</script>
@@ -49,8 +52,8 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 <h2>What we collect</h2>
 <p>Nothing from the checker. Our host (GitHub Pages) may keep standard server logs, such as IP addresses, for security, under its own privacy policy. A few checkers download figures for just the first half of your postcode (for example the broadband checker's coverage file for BS1), so that file request shows up in those logs like any page view. Your full postcode, answers and bill stay on your device.</p>
 <h2>Analytics cookies (only if you say yes)</h2>
-<p>We'd like to know which pages people find useful, so we ask before using Google Analytics. If you accept, it sets cookies and records things like the pages you visit, roughly where you are (town or region level), your device type and how you found us. It never receives your postcode, answers or bill: we remove the postcode from page addresses before anything is sent. Google signals and ad personalisation are switched off, and data is deleted after 14 months.</p>
-<p>If you say no, Google Analytics stores nothing on your device. You can change your mind at any time: <button type="button" class="linkbtn" id="consent-reset">change my cookie choice</button>.</p>
+<p>We'd like to know which pages people find useful, so we ask before using Google Analytics. If you accept, it sets cookies and records things like the pages you visit, roughly where you are (town or region level), your device type and how you found us. It also counts when a checker is started, finished or shared, by name only (for example "rent"). It never receives your postcode, your answers, your bill or your result. Google signals and ad personalisation are switched off, and data is deleted after 14 months.</p>
+<p>Until you say yes, nothing loads from Google Analytics at all. If you say no, it stays that way. You can change your mind at any time: <button type="button" class="linkbtn" id="consent-reset">change my cookie choice</button>.</p>
 <p>We don't use advertising cookies.</p>
 <h2>Third-party services</h2>
 <p>Pages load fonts from Bunny Fonts (an EU-based, privacy-friendly font service that doesn't set cookies) and code libraries from jsDelivr. These services see your IP address when your browser fetches files from them.</p>
@@ -58,7 +61,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 <p>If you click a link to another company, their privacy policy applies once you're there.</p>
 <h2>Contact</h2>
 <p>Questions: <a href="mailto:hello@payingfair.co.uk">hello@payingfair.co.uk</a>.</p>
-<p class="small muted">Last updated 30 December 2026.</p></div></section>
+<p class="small muted">Last updated 2 January 2027.</p></div></section>
 </main>
 <footer class="ftr">
  <div class="wrap">
@@ -73,12 +76,12 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
    <div><h4>About</h4><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/how-we-make-money/">How we make money</a></li><li><a href="/about/">About us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:hello@payingfair.co.uk">hello@payingfair.co.uk</a></li></ul></div>
   </div>
   <div class="ftr-bottom">
-   <span>© 2026 Paying Fair. Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ, Ofgem, Ofcom, DVSA, VCA, VOA, MHCLG, ONS).</span>
+   <span>© 2027 Paying Fair. Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ, Ofgem, Ofcom, DVSA, VCA, VOA, MHCLG, ONS).</span>
   </div>
  </div>
 </footer>
 <div id="consent" class="consent" hidden>
- <p>Can we use analytics cookies to see which pages help people? They never see your postcode, answers or bill. No ads, and we never sell data. <a href="/privacy/">Details</a></p>
+ <p>Can we use analytics cookies to see which pages help? They never see what you type. <a href="/privacy/">Details</a></p>
  <div class="consent-b"><button type="button" data-consent="no" class="btn btn-ghost btn-sm">No thanks</button><button type="button" data-consent="yes" class="btn btn-sm">Accept</button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
@@ -88,7 +91,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js" defer></script>
-<script src="/static/js/main.js?v=20261230b" defer></script>
+<script src="/static/js/main.js?v=20270102b" defer></script>
 
 </body>
 </html>

@@ -6,7 +6,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const load = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   const qs = new URLSearchParams(location.search);
-  const show = el => { el.hidden = false; el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+  const show = el => { el.hidden = false; document.dispatchEvent(new CustomEvent('pf:result', { detail: { id: el.id } })); el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
   const bar = (label, v, max, note, on) =>
     `<div class="ck2-bar${on ? ' on' : ''}"><span>${esc(label)}</span><i style="--w:${(max ? v / max * 100 : 0).toFixed(1)}%"></i><b>${pct(v)}</b>${note ? `<em>${note}</em>` : ''}</div>`;
 
@@ -62,27 +62,29 @@
     motForm.addEventListener('submit', ev => {
       ev.preventDefault();
       const e = MAKE && MAKE.models[selModel.value];
-      if (!e) { selModel.focus(); return; }
+      $('#mot-msg').textContent = e ? '' : 'Choose a make and model.'; $('#mot-msg').classList.toggle('err', !e);
+      if (!e) { (selMake.value ? selModel : selMake).focus(); return; }
       const fuel = selFuel.value || e.fuels[0], g = e.grid[fuel];
       const year = +$('#mot-year').value, now = new Date();
       const age = Math.max(3, now.getFullYear() - year + (now.getMonth() >= 6 ? 0.5 : 0));
-      const ageY = Math.min(Math.floor(age), 25);
+      const lo = g.ages[0], hi = g.ages[g.ages.length - 1], ageC = Math.min(Math.max(age, lo), hi), gap = Math.abs(age - ageC) >= 1;
+      const realY = Math.min(Math.floor(age), 25), ageY = gap ? Math.floor(ageC) : realY;
       const typ = e.miles[fuel] && (e.miles[fuel][Math.min(Math.max(ageY, g.ages[0]), g.ages[g.ages.length - 1])]);
       const milesIn = $('#mot-miles').value;
       const miles = milesIn === '' ? (typ || 8000 * age) : +milesIn;
-      const p = chance(g, age, miles);
+      const p = chance(g, ageC, miles);
       const natP = IDX.national.by_age[ageY] ?? IDX.national.pass_rate;
       const name = `${MAKE.make} ${e.name}`;
       const diff = p - natP;
       $('#mot-pill').textContent = diff > 0.03 ? 'Better than most' : diff < -0.03 ? 'More likely to fail' : 'About average';
       $('#mot-pill').className = 'verdict-pill ' + (diff > 0.03 ? 'good' : diff < -0.03 ? 'bad' : 'mid');
       $('#mot-title').textContent = `${pct(p)} of cars like yours pass first time`;
-      $('#mot-lede').textContent = `${[8, 11, 18].includes(ageY) ? 'An' : 'A'} ${ageY}-year-old ${fuel.toLowerCase()} ${name} with ${Math.round(miles).toLocaleString('en-GB')} miles${milesIn === '' ? ' (typical for its age)' : ''}. ` +
+      $('#mot-lede').textContent = (gap ? `We don't have enough ${realY}-year-old ${name}s to judge yours on its own, so this is for one aged ${ageY}, the closest we have. ` : '') + `${[8, 11, 18].includes(ageY) ? 'An' : 'A'} ${ageY}-year-old ${fuel.toLowerCase()} ${name} with ${Math.round(miles).toLocaleString('en-GB')} miles${milesIn === '' ? ' (typical for its age)' : ''}. ` +
         (diff > 0.03 ? `That's better than the ${pct(natP)} for all cars this age.` : diff < -0.03 ? `That's below the ${pct(natP)} for all cars this age, so the checks below are worth ten minutes.` : `That's in line with the ${pct(natP)} for all cars this age.`);
       $('#mot-p').textContent = pct(p);
       $('#mot-nat').textContent = pct(natP);
       $('#mot-avg').textContent = pct(e.pass_rate); $('#mot-avg-s').textContent = `${e.tests.toLocaleString('en-GB')} MOTs in 2024`;
-      $('#mot-typ').textContent = typ ? typ.toLocaleString('en-GB') : '—';
+      $('#mot-typ').textContent = typ ? typ.toLocaleString('en-GB') : 'n/a';
       const band = ageY <= 5 ? '3 to 5 years' : ageY <= 8 ? '6 to 8 years' : ageY <= 12 ? '9 to 12 years' : '13 years and over';
       const s = e.sections[band] || Object.values(e.sections)[0];
       const natS = IDX.national.sections[band] || {};
@@ -192,17 +194,22 @@
       const a = A[inp.value.trim()] || A[Object.keys(A).find(k => k.toLowerCase() === inp.value.trim().toLowerCase())];
       if (!a || !a.code) { msg.textContent = 'Pick your area from the list.'; msg.classList.add('err'); inp.focus(); return; }
       msg.textContent = ''; msg.classList.remove('err');
-      const beds = $('#rent-beds').value, type = $('#rent-type').value, mine = +$('#rent-mine').value || 0;
+      const beds = $('#rent-beds').value, type = $('#rent-type').value, mine = +$('#rent-mine').value || 0, next = +$('#rent-new').value || 0;
+      if (beds === 'studio' && !a.price.studio) { msg.textContent = `ONS has too few studio rents in ${a.name} to compare. Try 1 bedroom.`; msg.classList.add('err'); return; }
+      if (next && !mine) { msg.textContent = 'Add what you pay now as well, so we can work out the rise.'; msg.classList.add('err'); $('#rent-mine').focus(); return; }
       let avg = a.price[beds] || a.price.all, note = a.price[beds] ? '' : ' (not enough data for this size, so all homes)';
-      if (type && a.price[type] && a.price.all) avg = avg * a.price[type] / a.price.all;
+      if (beds !== 'studio' && type && a.price[type] && a.price.all) avg = avg * a.price[type] / a.price.all;
       const chg = a.change[beds] ?? a.change.all;
-      const bedName = beds === '4' ? '4+ bed' : `${beds}-bed`, typeName = ' ' + ({ flat: 'flats', terraced: 'terraced houses', semi: 'semi-detached houses', detached: 'detached houses' }[type] || 'homes');
+      const bedName = beds === 'studio' ? 'studio' : beds === '4' ? '4+ bed' : `${beds}-bed`, typeName = ' ' + (beds === 'studio' ? 'flats' : { flat: 'flats', terraced: 'terraced houses', semi: 'semi-detached houses', detached: 'detached houses' }[type] || 'homes');
       const what = `${bedName}${typeName} in ${a.name}`;
       $('#rent-avg').textContent = gbp(avg);
-      $('#rent-chg').textContent = chg == null ? '—' : (chg >= 0 ? '+' : '') + chg.toFixed(1) + '%';
+      $('#rent-chg').textContent = chg == null ? 'n/a' : (chg >= 0 ? '+' : '') + chg.toFixed(1) + '%';
       $('#rent-chg-s').textContent = chg == null ? '' : `about ${gbp(Math.abs(avg - avg / (1 + chg / 100)))} a month ${chg >= 0 ? 'more' : 'less'} than a year ago`;
       $('#rent-all').textContent = gbp(a.price.all);
-      $('#rent-uk').textContent = gbp(UK.price[beds] || UK.price.all);
+      $('#rent-uk').textContent = beds === 'studio' ? 'n/a' : gbp(UK.price[beds] || UK.price.all);
+      const n = a.n && a.n[beds];
+      $('#rent-n').textContent = n ? `ONS's figure for this size here rests on about ${n.toLocaleString('en-GB')} real rents.${n < 100 ? ' That\'s a small sample, so treat it as rough.' : ''}` : '';
+      const eng = a.code[0] === 'E';
       const pill = $('#rent-pill'), todo = [];
       if (mine > 0) {
         const d = mine / avg - 1;
@@ -210,25 +217,37 @@
           pill.textContent = 'Above average'; pill.className = 'verdict-pill bad';
           $('#rent-title').textContent = `You pay ${Math.round(d * 100)}% more than the average for homes like yours`;
           $('#rent-lede').textContent = `The average for ${what} is ${gbp(avg)} a month${note}; you pay ${gbp(mine)}, ${gbp(mine - avg)} more. New lets cost more than the average, so a recent move explains some of the gap.`;
-          todo.push('<li><b>Check what\'s advertised now.</b> Look at similar homes to let near you. If they\'re cheaper, that\'s your best evidence at renewal time.</li>');
-          todo.push('<li><b>Negotiate at renewal.</b> Landlords often prefer a reliable tenant to an empty month. Ask, with examples.</li>');
-          todo.push('<li><b>Know your rights.</b> If your landlord proposes a rise you think is above the going rate, you can usually challenge it. See GOV.UK\'s <a href="https://www.gov.uk/private-renting" target="_blank" rel="noopener">private renting</a> guide or Shelter, or Citizens Advice in Wales and Scotland.</li>');
+          todo.push('<li><b>Check what\'s advertised now.</b> Look at similar homes to let near you. If they\'re cheaper, that\'s your best evidence if you ask for less.</li>');
+          todo.push('<li><b>Ask for a lower rent, or a smaller rise.</b> Landlords often prefer a reliable tenant to an empty month. Go in with two or three local examples.</li>');
         } else if (d < -0.15) {
           pill.textContent = 'Below average'; pill.className = 'verdict-pill good';
           $('#rent-title').textContent = `You pay ${Math.round(-d * 100)}% less than the average for homes like yours`;
           $('#rent-lede').textContent = `The average for ${what} is ${gbp(avg)} a month${note}; you pay ${gbp(mine)}.`;
-          todo.push('<li><b>A good deal.</b> Long tenancies often sit below the market, so expect rises at renewal and budget for them.</li>');
+          todo.push('<li><b>A good deal.</b> Long tenancies often sit below the market, so a rise may come. Budget for one.</li>');
         } else {
           pill.textContent = 'About average'; pill.className = 'verdict-pill mid';
           $('#rent-title').textContent = 'Your rent is about average for homes like yours';
           $('#rent-lede').textContent = `The average for ${what} is ${gbp(avg)} a month${note}; you pay ${gbp(mine)}.`;
-          todo.push('<li><b>In line with the area.</b> Worth checking current listings before any renewal, as rents are still rising.</li>');
+          if (!next) todo.push('<li><b>In line with the area.</b> Check current listings before you agree to any rise.</li>');
         }
       } else {
         pill.textContent = 'Homes like yours'; pill.className = 'verdict-pill mid';
         $('#rent-title').textContent = `${what[0].toUpperCase() + what.slice(1)} average ${gbp(avg)} a month`;
         $('#rent-lede').textContent = 'Add your rent to see how you compare.' + note;
       }
+      if (next && mine) {
+        const rise = next / mine - 1, loc = chg == null ? null : chg / 100, r1 = (rise * 100).toFixed(1).replace(/\.0$/, '');
+        if (rise <= 0) { pill.textContent = 'No rise'; pill.className = 'verdict-pill good'; $('#rent-title').textContent = 'Your rent isn\'t going up'; }
+        else {
+          const steep = loc != null && rise > loc + 0.02;
+          pill.textContent = loc == null ? 'Rent rise' : steep ? 'Steeper than local rents' : 'In line with local rents'; pill.className = 'verdict-pill ' + (steep ? 'bad' : 'mid');
+          $('#rent-title').textContent = `You're being asked for ${r1}% more` + (loc == null ? '' : `. Local rents ${chg >= 0 ? 'rose' : 'fell'} ${Math.abs(chg).toFixed(1)}%`);
+          $('#rent-lede').textContent = `${gbp(mine)} to ${gbp(next)} is ${gbp(next - mine)} more a month, or ${gbp((next - mine) * 12)} a year. ` + (loc == null ? '' : `Moving with the area would make it about ${gbp(mine * (1 + loc))}. `) + `The average for ${what} is ${gbp(avg)} a month${note}, so the new rent would be ${Math.abs(next / avg - 1) < 0.03 ? 'about average' : `${Math.round(Math.abs(next / avg - 1) * 100)}% ${next > avg ? 'above' : 'below'} it`}.`;
+          if (steep) todo.unshift(`<li><b>Suggest a smaller rise.</b> About ${gbp(mine * (1 + Math.max(0, loc)))} would match the ONS figure for your area. Show similar homes advertised for less if you can find them.</li>`);
+        }
+      }
+      if (eng) todo.push('<li><b>Know the rules in England.</b> On most private tenancies your rent can only go up once a year, never in the first year, and with at least 2 months\' notice on the official form (4A). If the new rent is above the open market rate, a tribunal can look at it. See GOV.UK on <a href="https://www.gov.uk/assured-periodic-tenancies-tenants/rent-increases" target="_blank" rel="noopener">rent increases</a>.</li>');
+      else todo.push('<li><b>Know your rights.</b> The rules on rent rises are different in Wales, Scotland and Northern Ireland. <a href="https://www.citizensadvice.org.uk/housing/" target="_blank" rel="noopener">Citizens Advice</a> covers Wales and Scotland, and <a href="https://www.nidirect.gov.uk/" target="_blank" rel="noopener">nidirect</a> covers Northern Ireland.</li>');
       todo.push('<li><b>Check your energy bill too.</b> Renters often get stuck on old tariffs. <a href="/energy/">See what homes like yours pay</a>.</li>');
       $('#rent-todo').innerHTML = todo.join('');
       try {
@@ -260,16 +279,17 @@
       }
       return 101;
     };
-    const chart = (P, p, me) => {
-      const W = Math.round(Math.max(300, Math.min(560, ($('#sal-chart').clientWidth || 560)))), H = 150, L = 16, R = 16, lo = Math.min(p[0] * 0.85, me * 0.95), hi = Math.max(p[p.length - 1] * 1.08, me * 1.05);
+    const chart = (P, p, me, gbp) => {
+      const W = Math.round(Math.max(300, Math.min(560, ($('#sal-chart').clientWidth || 560)))), L = 16, R = 16, lo = Math.min(p[0] * 0.85, me * 0.95), hi = Math.max(p[p.length - 1] * 1.08, me * 1.05);
       const X = v => L + (v - lo) / (hi - lo) * (W - L - R), at = q => p[P.indexOf(q)];
+      const tight = Math.min(X(at(50)) - X(at(10)), X(at(90)) - X(at(50))) < 105, H = tight ? 168 : 150;
       const lbl = (v, t, y, anc) => `<text x="${X(v).toFixed(1)}" y="${y}" text-anchor="${anc || 'middle'}">${t}</text>`;
       const meX = X(me), anc = meX < 60 ? 'start' : meX > W - 60 ? 'end' : 'middle';
       return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pay range ${gbp(at(10))} to ${gbp(at(90))}, middle ${gbp(at(50))}, you ${gbp(me)}">
         <rect x="${X(at(10))}" y="60" width="${X(at(90)) - X(at(10))}" height="26" rx="13" class="sal-wide"/>
         <rect x="${X(at(25))}" y="60" width="${X(at(75)) - X(at(25))}" height="26" rx="13" class="sal-mid"/>
         <line x1="${X(at(50))}" x2="${X(at(50))}" y1="54" y2="92" class="sal-med"/>
-        ${lbl(at(10), gbp(at(10)), 112)}${lbl(at(50), 'Middle ' + gbp(at(50)), 112)}${lbl(at(90), gbp(at(90)), 112)}
+        ${lbl(at(10), gbp(at(10)), 112)}${lbl(at(50), 'Middle ' + gbp(at(50)), tight ? 152 : 112)}${lbl(at(90), gbp(at(90)), 112)}
         ${lbl(at(10), 'Bottom 10%', 130)}${lbl(at(90), 'Top 10%', 130)}
         <line x1="${meX}" x2="${meX}" y1="30" y2="73" class="sal-you-l"/><circle cx="${meX}" cy="73" r="8" class="dot"/>
         <text x="${meX}" y="22" text-anchor="${anc}" class="lb">You ${gbp(me)}</text></svg>`;
@@ -288,32 +308,36 @@
         msg.classList.add('err'); jobInp.focus(); return;
       }
       jobInp.value = job.name;
-      const pay = +$('#sal-pay').value || 0, hours = +$('#sal-hours').value || 0;
-      if (pay && pay < 1000) { msg.textContent = 'Enter your pay for the whole year, before tax (for example 32000).'; msg.classList.add('err'); return; }
+      const per = $('#sal-per').value, raw = +$('#sal-pay').value || 0, hours = +$('#sal-hours').value || 0;
+      const pay = Math.round(raw * ({ year: 1, month: 12, week: 52.14, hour: (hours || 37.5) * 52.14 })[per]);
+      if (pay && pay < 1000) { msg.textContent = `That works out at ${gbp(pay)} a year. Check the amount, and whether it's a year, month, week or hour.`; msg.classList.add('err'); return; }
       msg.textContent = ''; msg.classList.remove('err');
       const r = $('#sal-region').value, a = $('#sal-age').value, P = D.pcts, i50 = P.indexOf(50);
       const src = [];
       if (r && job.pub[r]) src.push(`ONS publishes this job in ${inR(r)}, so the middle figure is theirs.`);
       else if (r) src.push(`ONS doesn't publish this job in ${inR(r)} on its own, so we estimate it from how ${inR(r)} pays the wider job group.`);
       if (a) src.push(`The age adjustment comes from the wider job group aged ${ageLab(a)}.`);
+      if (per === 'hour' && job.h) src.push('Hourly pay is compared with ONS hourly pay for full-time staff in the same job.');
       if (job.exact < 11) src.push('Some of the range is estimated, as ONS hides small samples.');
       const fitJ = (jb, v) => { if (r) v = adj(v, jb.rf[r]); if (a) v = adj(v, jb.af[a]); return v; };
       const fit = v => fitJ(job, v);
-      const p = job.p.map(fit), at = qq => p[P.indexOf(qq)];
+      const byHour = per === 'hour' && !!job.h, M = v => byHour ? (v > 0 && v < 1 ? Math.round(v * 100) + 'p' : '£' + v.toFixed(2)) : gbp(v), unit = byHour ? 'an hour' : 'a year';
+      const p = byHour ? job.h.map((v, i) => v * fit(job.p[i]) / job.p[i]) : job.p.map(fit), at = qq => p[P.indexOf(qq)];
       const who = `people working as ${job.name.toLowerCase()}${r ? ' in ' + inR(r) : ''}${a ? ' aged ' + ageLab(a) : ''}`;
-      $('#sal-med').textContent = gbp(at(50));
-      $('#sal-iqr').textContent = `${gbp(at(25))} to ${gbp(at(75))}`;
-      $('#sal-p90').textContent = gbp(at(90));
-      $('#sal-uk').textContent = gbp(job.p[i50]);
+      ['med', 'iqr', 'p90', 'uk'].forEach(k => { const e = $('#sal-' + k).parentNode.querySelector('.s'); e.textContent = e.textContent.replace(/a year|an hour/, unit); });
+      $('#sal-med').textContent = M(at(50));
+      $('#sal-iqr').textContent = `${M(at(25))} to ${M(at(75))}`;
+      $('#sal-p90').textContent = M(at(90));
+      $('#sal-uk').textContent = M(byHour ? job.h[i50] : job.p[i50]);
       const pill = $('#sal-pill'), todo = [];
       pill.className = 'verdict-pill';
-      const fte = hours && hours < 30 ? pay * 37.5 / hours : pay;
-      const fteNote = fte !== pay ? ` (${gbp(fte)} if it were full time at 37.5 hours)` : '';
+      const fte = byHour ? raw : hours && hours < 30 ? pay * 37.5 / hours : pay;
+      const fteNote = !byHour && fte !== pay ? ` (${gbp(fte)} if it were full time at 37.5 hours)` : '';
       const pageLink = `<a href="/salary/${job.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/">${esc(job.name)} pay by region and age</a>`;
       if (pay) {
         const w = where(p, P, fte), pc = Math.round(w);
-        const hr = hours ? pay / (hours * 52.14) : 0, minW = a === '18-21' ? 10.85 : 12.71;
-        const under = hours && hr < minW;
+        const hr = per === 'hour' ? raw : hours ? pay / (hours * 52.14) : 0, minW = a === '18-21' ? 10.85 : 12.71;
+        const under = hr > 0 && hr < minW;
         if (under) { pill.textContent = 'Check this'; pill.classList.add('bad'); $('#sal-title').textContent = 'That looks like less than the minimum wage'; }
         else if (w < 10) { pill.textContent = 'Below most'; pill.classList.add('bad'); $('#sal-title').textContent = 'You\'re paid less than about 90% of people like you'; }
         else if (w > 90) { pill.textContent = 'Top 10%'; pill.classList.add('good'); $('#sal-title').textContent = 'You\'re in the top 10% of people like you'; }
@@ -323,29 +347,29 @@
           $('#sal-title').textContent = `You're paid more than about ${pc}% of people like you`;
         }
         const diff = fte - at(50);
-        $('#sal-lede').textContent = (under ? `${gbp(pay)} for ${hours} hours a week is about £${hr.toFixed(2)} an hour. ` : '') +
-          `For ${who}, the middle full-time earner gets ${gbp(at(50))} a year. You earn ${gbp(pay)}${fteNote}, ${gbp(Math.abs(diff))} ${diff >= 0 ? 'more' : 'less'}.`;
+        $('#sal-lede').textContent = (under && !byHour ? `${gbp(pay)} for ${hours} hours a week is about £${hr.toFixed(2)} an hour. ` : '') +
+          `For ${who}, the middle full-time earner gets ${M(at(50))} ${unit}. You earn ${byHour ? M(raw) : per === 'year' ? gbp(pay) : `about ${gbp(pay)} a year`}${per === 'hour' && !byHour && !hours ? ' (at 37.5 hours a week)' : ''}${fteNote}, ${M(Math.abs(diff))} ${diff >= 0 ? 'more' : 'less'}.`;
         show($('#sal-result'));
-        $('#sal-chart').innerHTML = chart(P, p, fte);
-        if (hours && hr < 13) todo.push(`<li><b>Check the minimum wage.</b> That's about £${hr.toFixed(2)} an hour. From April 2026 the legal minimum is £12.71 an hour at 21 or over and £10.85 at 18 to 20 (£8.00 for apprentices in their first year or under 19). If you're under it, see GOV.UK's <a href="https://www.gov.uk/national-minimum-wage-rates" target="_blank" rel="noopener">minimum wage rates</a> or contact Acas for free, confidential advice.</li>`);
+        $('#sal-chart').innerHTML = chart(P, p, fte, M);
+        if (hr > 0 && hr < 13.21) todo.push(`<li><b>Check the minimum wage.</b> That's about £${hr.toFixed(2)} an hour. From April 2026 the legal minimum is £12.71 an hour at 21 or over and £10.85 at 18 to 20 (£8.00 for apprentices in their first year or under 19). On 1 April 2027 it goes up to £13.21 and £11.27. If you're under it, see GOV.UK's <a href="https://www.gov.uk/national-minimum-wage-rates" target="_blank" rel="noopener">minimum wage rates</a> or contact Acas for free, confidential advice.</li>`);
         if (w < 40) {
-          todo.push(`<li><b>Ask for a pay review.</b> Go in with evidence: the middle pay for ${esc(who)} is ${gbp(at(50))}, and the middle half earn ${gbp(at(25))} to ${gbp(at(75))}. Mention what you've taken on since your last rise.</li>`);
+          todo.push(`<li><b>Ask for a pay review.</b> Go in with evidence: the middle pay for ${esc(who)} is ${M(at(50))} ${unit}, and the middle half earn ${M(at(25))} to ${M(at(75))}. Mention what you've taken on since your last rise.</li>`);
           const fam = D.jobs.filter(j => j.code.slice(0, 3) === job.code.slice(0, 3) && j.code !== job.code && j.p[i50] > job.p[i50] * 1.05).sort((x, y) => y.p[i50] - x.p[i50]).slice(0, 3);
-          if (fam.length) todo.push(`<li><b>Related jobs pay more.</b> ${fam.map(j => `<a href="/salary/${j.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/">${esc(j.name)}</a> (${gbp(fitJ(j, j.p[i50]))})`).join(', ')}: worth a look if your skills overlap.</li>`);
+          if (fam.length) todo.push(`<li><b>Related jobs pay more.</b> ${fam.map(j => `<a href="/salary/${j.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/">${esc(j.name)}</a> (${gbp(fitJ(j, j.p[i50]))} a year)`).join(', ')}: worth a look if your skills overlap.</li>`);
         } else if (w > 75 && !under) {
           todo.push('<li><b>You\'re well paid for your job.</b> Pay is only part of it: check your pension match, holiday and any salary sacrifice schemes too.</li>');
         } else if (!under) {
-          todo.push(`<li><b>Right in the pack.</b> To move up, the top quarter of ${esc(who)} earn over ${gbp(at(75))}.</li>`);
+          todo.push(`<li><b>Right in the pack.</b> To move up, the top quarter of ${esc(who)} earn over ${M(at(75))} ${unit}.</li>`);
         }
       } else {
         pill.textContent = 'Pay for this job'; pill.classList.add('mid');
-        $('#sal-title').textContent = `Middle pay ${gbp(at(50))} a year`;
+        $('#sal-title').textContent = `Middle pay ${M(at(50))} ${unit}`;
         $('#sal-lede').textContent = `For ${who}. Add your pay to see where you sit.`;
         show($('#sal-result'));
-        $('#sal-chart').innerHTML = chart(P, p, at(50));
+        $('#sal-chart').innerHTML = chart(P, p, at(50), M);
       }
       const regs = D.regions.map(rg => [rg, job.pub[rg] || adj(job.p[i50], job.rf[rg])]).sort((x, y) => y[1] - x[1]);
-      todo.push(`<li><b>Where it pays most.</b> ${esc(inR(regs[0][0]))} (${gbp(regs[0][1])}) and ${esc(inR(regs[1][0]))} (${gbp(regs[1][1])}) top the table for this job, before any age adjustment. See ${pageLink}.</li>`);
+      if (regs[0][1] > regs[2][1] * 1.01) todo.push(`<li><b>Where it pays most.</b> ${esc(inR(regs[0][0]))} (${gbp(regs[0][1])}) and ${esc(inR(regs[1][0]))} (${gbp(regs[1][1])}) top the table for this job, before any age adjustment. See ${pageLink}.</li>`);
       todo.push('<li><b>Work out take-home pay</b> with GOV.UK\'s <a href="https://www.gov.uk/estimate-income-tax" target="_blank" rel="noopener">income tax estimator</a>.</li>');
       $('#sal-todo').innerHTML = todo.join('');
       $('#sal-src').textContent = src.join(' ');
@@ -436,7 +460,7 @@
       } else { tax = size <= 1.549 ? PR.ved_pre2001[0][1] : PR.ved_pre2001[1][1]; taxNote = 'by engine size'; }
       const motFee = age >= 3 ? PR.mot_fee : 0;
       let pass = null;
-      if (motm && mf && motm.grid[mf] && age >= 3) pass = motChance(motm.grid[mf], age, (typTotal && milesIn == null) ? typTotal : miles * Math.max(age, 1));
+      if (motm && mf && motm.grid[mf] && age >= 3 && age > motm.grid[mf].ages[0] - 1 && age < motm.grid[mf].ages[motm.grid[mf].ages.length - 1] + 1) pass = motChance(motm.grid[mf], age, (typTotal && milesIn == null) ? typTotal : miles * Math.max(age, 1));
       const total = fuelCost + tax + motFee;
       return { name: `${C[i].data.make} ${m.name}`, link: `/mot/${C[i].slug}/${m.slug}/`, f, y, k, size: r[0], miles, typ: milesIn == null, fuelCost, eff, tax, taxNote, motFee, pass, total, age };
     }
@@ -558,7 +582,7 @@
   const laName = n => n.replace(/, (City|County) of$/, '');
   const bbForm = $('#bb-form');
   if (bbForm) {
-    if (qs.get('pc')) $('#bb-pc').value = qs.get('pc');
+    if (window.PFpc) $('#bb-pc').value = window.PFpc;
     const TIER = ['under 30 Mbit/s', '30 to 99 Mbit/s', '100 to 299 Mbit/s', '300 to 999 Mbit/s', '1 Gbit/s or more'];
     bbForm.addEventListener('submit', async ev => {
       ev.preventDefault();

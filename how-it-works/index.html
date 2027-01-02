@@ -17,16 +17,19 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=young-serif:400|atkinson-hyperlegible:400,700|ibm-plex-mono:400,500,600&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=20261230b">
+<link rel="stylesheet" href="/static/css/site.css?v=20270102b">
 
-<script>
+<script>(function(){var u=new URL(location.href),p=u.searchParams.get('pc')||(u.hash.match(/^#pc=([A-Za-z0-9]{2,4})$/)||[])[1];if(p){window.PFpc=p;u.searchParams.delete('pc');if(u.hash.indexOf('#pc=')===0)u.hash='';history.replaceState(null,'',u.pathname+u.search+u.hash);}})();</script><script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 if(/(^|\.)payingfair\.co\.uk$/.test(location.hostname)){
-gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-if(localStorage.getItem('pf_consent')==='yes'){gtag('consent','update',{analytics_storage:'granted'});}
+window.pfAnalytics=function(){
+if(window.pfGaOn)return;window.pfGaOn=true;
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
 var u=new URL(location.href);u.searchParams.delete('pc');
 gtag('js',new Date());gtag('config','G-7HBTGFYKS0',{page_location:u.href,allow_google_signals:false,allow_ad_personalization_signals:false});
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7HBTGFYKS0';document.head.appendChild(s);
+};
+if(localStorage.getItem('pf_consent')==='yes')window.pfAnalytics();
 }
 </script>
 <script>document.documentElement.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced')</script>
@@ -60,13 +63,15 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 <p>We price each home's yearly usage at the <a href="/energy/price-cap/">Ofgem price cap</a> for 1 January to 31 March 2027, for your exact price region and payment method, including standing charges. Your region comes from the first half of your postcode, using Ofgem's own postcode lookup.</p>
 <h2>4. Your privacy</h2>
 <p>Every checker downloads the figures it needs and works everything out in your browser. Your full postcode, car, rent, pay, answers and bill never leave your device. Some checkers download a file for the first half of your postcode, which our host sees like any page request. If you say yes, we use Google Analytics cookies to count visits, but they never receive your postcode, answers or bill.</p>
+<h2>Your payment and the January rise</h2>
+<p>Direct Debits often lag behind price changes. If you tell us yours doesn't include January's rise yet, we add the rise in Ofgem's typical bill (£1,723 to £2,166, or 26%) before comparing, so you aren't told you're paying less just because your payment hasn't moved.</p>
 <h2>What it can't tell you</h2>
 <ul><li>How many people live in a home, or how warm they keep it. Two identical houses can differ a lot.</li><li>Electricity usage isn't weather-corrected in the source data. Gas is.</li><li>Scotland and Northern Ireland homes aren't in the NEED sample yet.</li><li>Oil, LPG and heat-network homes aren't covered.</li></ul>
 <h2>The other checkers</h2>
 <p><b><a href="/mot/">MOT checker.</a></b> A LightGBM model trained on DVSA's anonymised results for 28.8 million car MOTs in 2024. It learns how make, model, fuel, engine size, age and mileage relate to passing first time. We trained it on January to September and tested it on October to December, where it beat the average for the same model at the same age. <a href="/mot/how-accurate/">Full test results</a>.</p>
 <p><b><a href="/council-tax/">Council tax band checker.</a></b> The Valuation Office Agency's 2026 counts of homes by band, type, bedrooms and build period for every council in England and Wales, combined in your browser, plus each council's band charges for 2026 to 2027 from MHCLG.</p>
 <p><b><a href="/rent/">Rent checker.</a></b> The ONS Price Index of Private Rents: average rents by bedrooms and type of home for every local authority, with five years of history.</p>
-<p><b><a href="/salary/">Salary checker.</a></b> The ONS Annual Survey of Hours and Earnings for April 2026: full-time pay for 362 jobs, adjusted for region and age from the wider job group and tested against every figure ONS publishes. <a href="/salary/#acc">How accurate it is</a>.</p>
+<p><b><a href="/salary/">Salary checker.</a></b> The ONS Annual Survey of Hours and Earnings for April 2026: full-time pay for 362 jobs, adjusted for region and age from the wider job group and tested against every figure ONS publishes. If you give an hourly rate, we compare it with ONS hourly pay for the same job instead. <a href="/salary/#acc">How accurate it is</a>.</p>
 <p><b><a href="/car-costs/">Car running costs.</a></b> The Vehicle Certification Agency's official fuel economy for each model from 2006 to 2026, adjusted to real-world driving using published lab-to-road gaps, priced at DESNZ's weekly pump prices, plus GOV.UK's car tax rates and the MOT fee cap.</p>
 <p><b><a href="/broadband/">Broadband checker.</a></b> Ofcom's figures for what customers actually pay, from the big providers' own data, split by package and by whether they're in contract (Pricing and consumer engagement, February 2026), and Ofcom Connected Nations coverage for every postcode (January 2026).</p>
 <p><b><a href="/mobile/">Mobile bill checker.</a></b> Ofcom's monthly tracking of SIM-only prices by data allowance (September 2025), its figures on how much data people use, and Connected Nations mobile coverage by council.</p>
@@ -87,12 +92,12 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
    <div><h4>About</h4><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/how-we-make-money/">How we make money</a></li><li><a href="/about/">About us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:hello@payingfair.co.uk">hello@payingfair.co.uk</a></li></ul></div>
   </div>
   <div class="ftr-bottom">
-   <span>© 2026 Paying Fair. Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ, Ofgem, Ofcom, DVSA, VCA, VOA, MHCLG, ONS).</span>
+   <span>© 2027 Paying Fair. Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ, Ofgem, Ofcom, DVSA, VCA, VOA, MHCLG, ONS).</span>
   </div>
  </div>
 </footer>
 <div id="consent" class="consent" hidden>
- <p>Can we use analytics cookies to see which pages help people? They never see your postcode, answers or bill. No ads, and we never sell data. <a href="/privacy/">Details</a></p>
+ <p>Can we use analytics cookies to see which pages help? They never see what you type. <a href="/privacy/">Details</a></p>
  <div class="consent-b"><button type="button" data-consent="no" class="btn btn-ghost btn-sm">No thanks</button><button type="button" data-consent="yes" class="btn btn-sm">Accept</button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
@@ -102,7 +107,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js" defer></script>
-<script src="/static/js/main.js?v=20261230b" defer></script>
+<script src="/static/js/main.js?v=20270102b" defer></script>
 
 </body>
 </html>
